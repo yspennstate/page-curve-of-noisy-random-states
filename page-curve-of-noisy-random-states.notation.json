@@ -1,0 +1,837 @@
+{
+  "labels": {
+    "nt:Dt": [
+      "6.1",
+      "11",
+      "section*.22"
+    ],
+    "nt:F": [
+      "3",
+      "4",
+      "section*.10"
+    ],
+    "nt:H": [
+      "8.1",
+      "27",
+      "section*.35"
+    ],
+    "nt:Hb": [
+      "7.3",
+      "20",
+      "section*.31"
+    ],
+    "nt:J": [
+      "6.1",
+      "11",
+      "section*.21"
+    ],
+    "nt:Lam": [
+      "2.2",
+      "4",
+      "section*.8"
+    ],
+    "nt:O": [
+      "5",
+      "8",
+      "section*.19"
+    ],
+    "nt:Phi": [
+      "7",
+      "18",
+      "section*.28"
+    ],
+    "nt:Pi": [
+      "3",
+      "4",
+      "section*.9"
+    ],
+    "nt:R": [
+      "5",
+      "8",
+      "section*.17"
+    ],
+    "nt:Sub": [
+      "8",
+      "26",
+      "section*.32"
+    ],
+    "nt:V": [
+      "2.1",
+      "4",
+      "section*.2"
+    ],
+    "nt:W": [
+      "2.1",
+      "4",
+      "section*.3"
+    ],
+    "nt:X": [
+      "2.1",
+      "4",
+      "section*.4"
+    ],
+    "nt:Z": [
+      "4.3",
+      "6",
+      "section*.16"
+    ],
+    "nt:ab": [
+      "2.1",
+      "4",
+      "section*.6"
+    ],
+    "nt:alpha": [
+      "6",
+      "11",
+      "section*.20"
+    ],
+    "nt:delta": [
+      "4.1",
+      "5",
+      "section*.13"
+    ],
+    "nt:eta": [
+      "4.3",
+      "6",
+      "section*.15"
+    ],
+    "nt:hg": [
+      "7",
+      "18",
+      "section*.29"
+    ],
+    "nt:ir": [
+      "6.2",
+      "12",
+      "section*.24"
+    ],
+    "nt:many": [
+      "6.5",
+      "16",
+      "section*.27"
+    ],
+    "nt:mutau": [
+      "8",
+      "26",
+      "section*.33"
+    ],
+    "nt:nu": [
+      "6.1",
+      "11",
+      "section*.23"
+    ],
+    "nt:omega": [
+      "3",
+      "5",
+      "section*.11"
+    ],
+    "nt:p": [
+      "4.3",
+      "6",
+      "section*.14"
+    ],
+    "nt:pb": [
+      "6.3",
+      "12",
+      "section*.25"
+    ],
+    "nt:psii": [
+      "4.1",
+      "5",
+      "section*.12"
+    ],
+    "nt:sa": [
+      "7.2",
+      "19",
+      "section*.30"
+    ],
+    "nt:sigma": [
+      "2.1",
+      "4",
+      "section*.5"
+    ],
+    "nt:t": [
+      "2.1",
+      "4",
+      "section*.7"
+    ],
+    "nt:three": [
+      "6.4",
+      "13",
+      "section*.26"
+    ],
+    "nt:u": [
+      "8.2",
+      "27",
+      "section*.36"
+    ],
+    "nt:xyb": [
+      "5",
+      "8",
+      "section*.18"
+    ],
+    "sec:energy": [
+      "8",
+      "26",
+      "section.8"
+    ],
+    "sec:graph": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:page": [
+      "7",
+      "18",
+      "section.7"
+    ],
+    "sec:proof": [
+      "4",
+      "5",
+      "section.4"
+    ],
+    "sec:purity": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:setting": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "sec:two": [
+      "6",
+      "11",
+      "section.6"
+    ]
+  },
+  "pdf": "0656e89605ac135830f692a40e5f3c9d6e487be2c29f12f690aad63fffb4baf0",
+  "review": {
+    "items": {
+      "62:nt:q": {
+        "reason": "the state of this row, introduced inside the lemma",
+        "row": 22
+      },
+      "64:A@sec:graph": {
+        "reason": "a set of sites, a bound variable",
+        "row": 0
+      },
+      "64:A@sec:page": {
+        "reason": "a set of sites, a bound variable",
+        "row": 0
+      },
+      "64:A@sec:two": {
+        "reason": "a set of sites, a bound variable",
+        "row": 0
+      },
+      "64:B@sec:two": {
+        "reason": "the space of one piece in the example, whose basis is named there",
+        "row": 0
+      },
+      "64:G_1@sec:two": {
+        "reason": "a single qubit named inside the four qubit example",
+        "row": 0
+      },
+      "64:G_4@sec:two": {
+        "reason": "built from the table and the references of this row",
+        "row": 6
+      },
+      "64:M@sec:purity": {
+        "reason": "an operator that lives in one lemma and its use",
+        "row": 0
+      },
+      "64:R@sec:purity": {
+        "reason": "a projector that lives in one lemma and its use",
+        "row": 0
+      },
+      "64:\\ln@sec:energy": {
+        "reason": "the logarithm in an inequality, a standard function",
+        "row": 0
+      },
+      "66:Q_1@sec:two": {
+        "reason": "the pairs, bits, weights and probabilities of this row, one index at a time",
+        "row": 7
+      },
+      "66:\\Omega_1@sec:two": {
+        "reason": "the objects of this row and their values",
+        "row": 35
+      },
+      "66:\\tau_1@sec:energy": {
+        "reason": "the site states of this row",
+        "row": 31
+      },
+      "66:\\varpi_1@sec:two": {
+        "reason": "the pairs, bits, weights and probabilities of this row, one index at a time",
+        "row": 7
+      },
+      "66:\\varpi_3@sec:two": {
+        "reason": "the pairs, bits, weights and probabilities of this row, one index at a time",
+        "row": 7
+      },
+      "66:\\varsigma_i@sec:energy": {
+        "reason": "the site state of the uniform state of this row",
+        "row": 31
+      },
+      "66:p_1@sec:two": {
+        "reason": "the eigenvalues of this row, introduced at the anchor",
+        "row": 26
+      },
+      "66:z_\\emptyset@sec:two": {
+        "reason": "the objects of this row and their values",
+        "row": 35
+      },
+      "70:A^c": {
+        "reason": "standard complement of the named set of sites",
+        "row": 0
+      },
+      "70:C": {
+        "reason": "positive constants of the estimates, depending on the fixed data",
+        "row": 0
+      },
+      "70:C'": {
+        "reason": "positive constants of the estimates, depending on the fixed data",
+        "row": 0
+      },
+      "70:D^2": {
+        "reason": "ordinary square of the dimension named in this row",
+        "row": 1
+      },
+      "70:F": {
+        "reason": "the other piece of this row, site index omitted",
+        "row": 19
+      },
+      "70:G": {
+        "reason": "the event of large weight inside one proof",
+        "row": 0
+      },
+      "70:G_2": {
+        "reason": "single qubits named inside the four qubit example",
+        "row": 0
+      },
+      "70:G_3": {
+        "reason": "single qubits named inside the four qubit example",
+        "row": 0
+      },
+      "70:G_i": {
+        "reason": "the graph of one site, defined where it is used",
+        "row": 0
+      },
+      "70:G_r": {
+        "reason": "built from the table and the references of this row",
+        "row": 6
+      },
+      "70:G_{c(s)}": {
+        "reason": "built from the table and the references of this row",
+        "row": 6
+      },
+      "70:I": {
+        "reason": "standard mutual information of two systems, written out",
+        "row": 0
+      },
+      "70:I_3": {
+        "reason": "standard tripartite information, written out in the same line",
+        "row": 0
+      },
+      "70:J_{bb}": {
+        "reason": "square or block of the state of this row",
+        "row": 22
+      },
+      "70:J_{bb}^2": {
+        "reason": "square or block of the state of this row",
+        "row": 22
+      },
+      "70:J_{bc}": {
+        "reason": "square or block of the state of this row",
+        "row": 22
+      },
+      "70:L": {
+        "reason": "logarithm and function defined inside one proof",
+        "row": 0
+      },
+      "70:M_1": {
+        "reason": "a quantity inside the proof of the inequality for four numbers",
+        "row": 0
+      },
+      "70:M_2": {
+        "reason": "a quantity inside the proof of the inequality for four numbers",
+        "row": 0
+      },
+      "70:N^2": {
+        "reason": "ordinary power of the quantity written before it",
+        "row": 0
+      },
+      "70:P_1": {
+        "reason": "a quantity inside the proof of the inequality for four numbers",
+        "row": 0
+      },
+      "70:P_2": {
+        "reason": "a quantity inside the proof of the inequality for four numbers",
+        "row": 0
+      },
+      "70:S_2": {
+        "reason": "entropy of order two of the noisy state",
+        "row": 8
+      },
+      "70:S_\\rho": {
+        "reason": "reduced state or entropy of the noisy state of this row",
+        "row": 8
+      },
+      "70:T": {
+        "reason": "trace distance bound inside one proof",
+        "row": 0
+      },
+      "70:T_i": {
+        "reason": "trace distance of one site inside one proof",
+        "row": 0
+      },
+      "70:T_j": {
+        "reason": "built from the table and the references of this row",
+        "row": 6
+      },
+      "70:V^2": {
+        "reason": "ordinary power of the quantity written before it",
+        "row": 0
+      },
+      "70:V^3": {
+        "reason": "ordinary power of the quantity written before it",
+        "row": 0
+      },
+      "70:V^4": {
+        "reason": "ordinary power of the quantity written before it",
+        "row": 0
+      },
+      "70:W^\\dagger": {
+        "reason": "adjoint of the product of the isometries of this row",
+        "row": 2
+      },
+      "70:W_i^\\dagger": {
+        "reason": "adjoint of the isometry of this row",
+        "row": 2
+      },
+      "70:\\E": {
+        "reason": "standard expectation over the random state of the paper",
+        "row": 0
+      },
+      "70:\\F_Y": {
+        "reason": "the exchange of this row on the factors named",
+        "row": 11
+      },
+      "70:\\Omega_2": {
+        "reason": "the objects of this row and their values",
+        "row": 35
+      },
+      "70:\\Psi^\\dagger": {
+        "reason": "adjoint of the dressed state of this row",
+        "row": 2
+      },
+      "70:\\Sigma": {
+        "reason": "a quantity inside the proof of the inequality for four numbers",
+        "row": 0
+      },
+      "70:\\Tr": {
+        "reason": "standard trace or partial trace of a matrix",
+        "row": 0
+      },
+      "70:\\Tr_B": {
+        "reason": "standard trace or partial trace of a matrix",
+        "row": 0
+      },
+      "70:\\Tr_R": {
+        "reason": "standard trace or partial trace of a matrix",
+        "row": 0
+      },
+      "70:\\Tr_X": {
+        "reason": "standard trace or partial trace of a matrix",
+        "row": 0
+      },
+      "70:\\Tr_Y": {
+        "reason": "standard trace or partial trace of a matrix",
+        "row": 0
+      },
+      "70:\\alpha_A": {
+        "reason": "products over a set of the purities of this row",
+        "row": 21
+      },
+      "70:\\alpha_i": {
+        "reason": "the purities of this row, site index kept",
+        "row": 21
+      },
+      "70:\\chi_A": {
+        "reason": "products over a set of the purities of this row",
+        "row": 21
+      },
+      "70:\\chi_i": {
+        "reason": "the purities of this row, site index kept",
+        "row": 21
+      },
+      "70:\\gamma": {
+        "reason": "damping rate, the standard parameter of that channel",
+        "row": 0
+      },
+      "70:\\kappa": {
+        "reason": "positive constants of one statement and its proof",
+        "row": 0
+      },
+      "70:\\lambda": {
+        "reason": "variables of the one site estimate inside one proof",
+        "row": 0
+      },
+      "70:\\lambda_j": {
+        "reason": "variables of the one site estimate inside one proof",
+        "row": 0
+      },
+      "70:\\lambda_j^{1+s}": {
+        "reason": "variables of the one site estimate inside one proof",
+        "row": 0
+      },
+      "70:\\mathbbC^d": {
+        "reason": "standard complex vector space of the stated dimension",
+        "row": 0
+      },
+      "70:\\mathbbE": {
+        "reason": "built from the table and the references of this row",
+        "row": 6
+      },
+      "70:\\mathcalR^{[r=c(s)]}": {
+        "reason": "built from the table and the references of this row",
+        "row": 6
+      },
+      "70:\\mathcalR^{s_j}": {
+        "reason": "built from the table and the references of this row",
+        "row": 6
+      },
+      "70:\\omega'": {
+        "reason": "second product state inside one proof",
+        "row": 0
+      },
+      "70:\\omega^2": {
+        "reason": "power of the product state of this row",
+        "row": 12
+      },
+      "70:\\omega^{1+s}": {
+        "reason": "power of the product state of this row",
+        "row": 12
+      },
+      "70:\\omega_{X_i}": {
+        "reason": "objects of this row or functions of them",
+        "row": 31
+      },
+      "70:\\operatorname{diag}": {
+        "reason": "standard diagonal matrix with the listed entries",
+        "row": 0
+      },
+      "70:\\psi^\\dagger": {
+        "reason": "adjoint of the random state of this row",
+        "row": 1
+      },
+      "70:\\rho_X": {
+        "reason": "reduced state or entropy of the noisy state of this row",
+        "row": 8
+      },
+      "70:\\rho_X^2": {
+        "reason": "reduced state or entropy of the noisy state of this row",
+        "row": 8
+      },
+      "70:\\sigma_B": {
+        "reason": "reduced or squared local state of this row",
+        "row": 4
+      },
+      "70:\\sigma_B^2": {
+        "reason": "reduced or squared local state of this row",
+        "row": 4
+      },
+      "70:\\sigma_{X_i}^2": {
+        "reason": "reduced or squared local state of this row",
+        "row": 4
+      },
+      "70:\\sigma_{Y_i}": {
+        "reason": "reduced or squared local state of this row",
+        "row": 4
+      },
+      "70:\\sigma_{Y_i}^2": {
+        "reason": "reduced or squared local state of this row",
+        "row": 4
+      },
+      "70:\\tau_V": {
+        "reason": "objects of this row or functions of them",
+        "row": 31
+      },
+      "70:\\varepsilon": {
+        "reason": "positive constants of one statement and its proof",
+        "row": 0
+      },
+      "70:\\varpi_2": {
+        "reason": "the pairs, bits, weights and probabilities of this row, one index at a time",
+        "row": 7
+      },
+      "70:\\varpi_4": {
+        "reason": "the pairs, bits, weights and probabilities of this row, one index at a time",
+        "row": 7
+      },
+      "70:\\xi^2": {
+        "reason": "square of the mass named in this row",
+        "row": 26
+      },
+      "70:\\xi_1": {
+        "reason": "the functions and variables of this row",
+        "row": 37
+      },
+      "70:\\xi_2": {
+        "reason": "the functions and variables of this row",
+        "row": 37
+      },
+      "70:\\xi_3": {
+        "reason": "the functions and variables of this row",
+        "row": 37
+      },
+      "70:\\zeta": {
+        "reason": "the weights of this row",
+        "row": 36
+      },
+      "70:\\zeta_q": {
+        "reason": "the weights of this row",
+        "row": 36
+      },
+      "70:d^2": {
+        "reason": "ordinary square of the dimension named in this row",
+        "row": 1
+      },
+      "70:d^V": {
+        "reason": "the total dimension D of this row",
+        "row": 1
+      },
+      "70:d^{-V}": {
+        "reason": "inverse power of the total dimension, standard notation",
+        "row": 0
+      },
+      "70:e": {
+        "reason": "the base of the natural logarithm",
+        "row": 0
+      },
+      "70:e^\\deltaV": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^z": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-S(\\omega)+\\deltaV}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-S(\\tau)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-\\delta^2V/(2N^2)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-\\theta\\mathsfH_i}": {
+        "reason": "objects of this row or functions of them",
+        "row": 31
+      },
+      "70:e^{-a(X)+\\deltaV}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-a(X)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-a_\\tau(X)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-a_\\tau(Y)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-b(X)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-v(Q)}": {
+        "reason": "built from the table and the references of this row",
+        "row": 6
+      },
+      "70:e^{-v(Q\\mathcalR)}": {
+        "reason": "built from the table and the references of this row",
+        "row": 6
+      },
+      "70:e^{-z(X)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{-z}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{2z(X)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{2z(X_i)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{2|\\theta|\\Delta}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{S(\\tau)-|\\theta|\\Delta}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{\\deltaV-\\mu(X)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{s(S(\\omega)-\\deltaV)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{z(X)}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:e^{|\\theta|\\Delta}": {
+        "reason": "ordinary exponential of the argument written, a standard function",
+        "row": 0
+      },
+      "70:f'": {
+        "reason": "variables of the one site estimate inside one proof",
+        "row": 0
+      },
+      "70:g": {
+        "reason": "the local entropies of this row, site index omitted",
+        "row": 28
+      },
+      "70:g_2": {
+        "reason": "the entropies of this row at order two",
+        "row": 28
+      },
+      "70:h": {
+        "reason": "the local entropies of this row, site index omitted",
+        "row": 28
+      },
+      "70:h_2": {
+        "reason": "the entropies of this row at order two",
+        "row": 28
+      },
+      "70:i": {
+        "reason": "bound index over the sites of the paper",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "bound integer index of an interval, inside one definition and its use",
+        "row": 0
+      },
+      "70:l": {
+        "reason": "bound variable or count inside one sentence",
+        "row": 0
+      },
+      "70:n": {
+        "reason": "bound variable or count inside one sentence",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "standard order of magnitude symbol from analysis",
+        "row": 0
+      },
+      "70:p_\\ell": {
+        "reason": "an eigenvalue of this row or its square",
+        "row": 26
+      },
+      "70:p_b^2": {
+        "reason": "an eigenvalue of this row or its square",
+        "row": 26
+      },
+      "70:p_c": {
+        "reason": "another eigenvalue of this row",
+        "row": 26
+      },
+      "70:s^2": {
+        "reason": "ordinary power of the quantity written before it",
+        "row": 0
+      },
+      "70:s_j": {
+        "reason": "the pairs, bits, weights and probabilities of this row, one index at a time",
+        "row": 7
+      },
+      "70:t^2": {
+        "reason": "ordinary power of the quantity written before it",
+        "row": 0
+      },
+      "70:target-row-31@nt:Sub": {
+        "reason": "the constraint objects of this row",
+        "row": 31
+      },
+      "70:target-row-33@nt:H": {
+        "reason": "the energy objects of this row",
+        "row": 33
+      },
+      "70:target-row-35@nt:three": {
+        "reason": "the quantities of the three piece theorem in this row",
+        "row": 35
+      },
+      "70:target-row-36@nt:three": {
+        "reason": "the quantities of the three piece theorem in this row",
+        "row": 36
+      },
+      "70:target-row-37@nt:three": {
+        "reason": "the quantities of the three piece theorem in this row",
+        "row": 37
+      },
+      "70:target-row-6@nt:many": {
+        "reason": "the quantities of the proof for four or more pieces in this row",
+        "row": 6
+      },
+      "70:target-row-7@nt:many": {
+        "reason": "the quantities of the proof for four or more pieces in this row",
+        "row": 7
+      },
+      "70:u": {
+        "reason": "the common value of the thermal entropy of this row for equal sites",
+        "row": 34
+      },
+      "70:x": {
+        "reason": "variables of the one site estimate inside one proof",
+        "row": 0
+      },
+      "70:x_1": {
+        "reason": "the pairs, bits, weights and probabilities of this row, one index at a time",
+        "row": 7
+      },
+      "70:x_2": {
+        "reason": "the pairs, bits, weights and probabilities of this row, one index at a time",
+        "row": 7
+      },
+      "70:x_3": {
+        "reason": "the pairs, bits, weights and probabilities of this row, one index at a time",
+        "row": 7
+      },
+      "70:z_1": {
+        "reason": "the objects of this row and their values",
+        "row": 35
+      },
+      "70:z_2": {
+        "reason": "the objects of this row and their values",
+        "row": 35
+      },
+      "70:z_q": {
+        "reason": "the objects of this row and their values",
+        "row": 35
+      },
+      "70:z_{12}": {
+        "reason": "the objects of this row and their values",
+        "row": 35
+      }
+    },
+    "source": "c4ab13f9bbb0008078a5c5e5cbb8503898adb2910dbdedb6878e14b181e487b1"
+  },
+  "source": "c4ab13f9bbb0008078a5c5e5cbb8503898adb2910dbdedb6878e14b181e487b1",
+  "version": "1.0"
+}

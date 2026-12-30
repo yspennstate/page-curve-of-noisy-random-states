@@ -1,0 +1,788 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,graphicx}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Page curve of a noisy random state},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[The Page curve of a noisy random state]{The Page curve of a noisy random state}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81P42, 83C57; Secondary 81P45, 94A17, 60B20}
+\keywords{Page curve, random states, noisy channels, coherent information, island formula, holographic entropy cone}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+Split each site of a random pure state by its own isometry into pieces, for instance the output and the environment of a noisy channel. With high probability the entropy of every set of pieces is, to leading order, the smaller of two sums of one site entropies, over the set and over its complement. For noisy radiation this is a Page curve with the two branches of the island formula. For a channel whose output has no more levels than its input it turns over exactly when the coherent information is positive. The two sum formula obeys every holographic inequality exactly when each site does. At order two, with sites split in two or three, subadditivity and monogamy hold at every size when they hold at each site. With four pieces this is no longer so, at any size, although for any number of pieces strong subadditivity still holds and monogamy fails by at most an amount exponentially small in the number of sites. With two pieces every site of at most six levels passes, but not every site of seven. The formula extends to random states at fixed energy or particle number.
+\end{abstract}
+
+\date{26 December 2026}
+\maketitle
+\enlargethispage{3pt}
+
+\section{Introduction}\label{ntsec:1}
+
+Page~\cite{Page93,Lub78} found that a random pure state of many small systems has a very simple entropy curve: a part that holds the fraction $a$ of the systems has nearly the largest entropy it can have, so the curve rises up to $a=1/2$ and falls afterwards. This curve is the standard model for the entropy of the radiation of an evaporating black hole, and the point where it turns is where the radiation starts to give back what it took~\cite{Page93b,HP07}. The island formula of recent years obtains the same curve from gravity, as the smaller of two candidates~\cite{Pen20,AEMM19,AMMZ20}.
+
+A detector does not receive the systems themselves. Each one passes through a channel on the way, and part of it leaks into an environment. What is the entropy curve of the noisy state? Figure~\ref{fig:setup} shows the situation, and Figure~\ref{fig:branches} the answer.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.8\linewidth]{fig/setup.pdf}
+\caption{A random pure state of $V$ sites. Site $i$ passes through a channel $\Phi_i$ with output $B_i$ and environment $F_i$. A region $A$ is a set of outputs.}\label{fig:setup}
+\end{figure}
+
+The answer does not depend on the noise being noise. Let every site be split by an isometry into pieces, which may be handed to anyone. For a set $X$ of pieces let $X_i$ be the pieces of site $i$ in $X$ and $Y_i$ the other pieces of site $i$. We prove that with high probability, for all $X$ at once,
+\[
+S(X)=\min\Big(\sum_iS(X_i),\ \sum_iS(Y_i)\Big)+o(V),
+\]
+where $V$ is the number of sites. The first sum bounds $S(X)$ from above by subadditivity, and the second bounds the entropy of the complement, which is the same number for a pure state. A random state saturates whichever bound is better. The proof is short: a second moment of the random state, a projection on typical eigenvalues, and concentration of measure.
+
+Several things follow. For noisy radiation the entropy of the outputs in $A$ is the smaller of $\sum_{i\in A}h_i$ and $|A^c|\ln d+\sum_{i\in A}g_i$, where $d$ is the number of levels of a site, $h_i$ is the entropy of the output of the channel and $g_i$ that of its environment, both for a maximally mixed input. The two sums cross before the last site if and only if $h>g$, that is, if the coherent information of the channel at the maximally mixed input is positive. If the output has no more levels than the input, the curve falls from the crossing on, so it turns over exactly in this case (Section~\ref{sec:page}). The second moment also gives the average purity exactly at every size (Theorem~\ref{thm:purity}), and for depolarising noise the entropy computed from it turns over in a larger range than the von Neumann entropy does, which includes noise strengths where no coherent information is left. The formula also holds for random states at a fixed energy or particle number (Section~\ref{sec:energy}). There the second sum for noisy radiation contains the thermal entropy of what has not been collected.
+
+The second set of consequences concerns the inequalities that entropies obey in holographic theories~\cite{RT06,HHM13,BNOSSW15}. When every site is split in two, the limiting entropies are minimal cuts of a graph made of one internal vertex and one triangle per site (Section~\ref{sec:graph}), so every holographic inequality holds up to $o(V)$. With more pieces the two sum formula is holographic if and only if the state of each single site is (Theorem~\ref{thm:iff}). For the entropy of order two of the average purity there is an exact answer at every size (Theorems~\ref{thm:qubit} and~\ref{thm:levels}). It obeys all of them for every choice of isometries if the sites have at most six levels. With seven levels or more there are isometries for which it is not even subadditive. With three pieces per site, subadditivity and monogamy of mutual information hold at every size if the state of each site obeys them (Theorem~\ref{thm:three}); with four pieces they can fail at every size. Even then, and for any number of pieces, strong subadditivity holds and monogamy fails at most by a term of order $d^{-V}$ (Theorem~\ref{thm:many}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/branches.pdf}
+\caption{Equal depolarising channels on qubits with rate $p=0.05$. The two sums of the theorem as functions of the fraction $a$ of collected sites, and the smaller of them, which is the entropy per site in the limit.}\label{fig:branches}
+\end{figure}
+
+\subsection*{What is known}
+That the output of a random subspace through many copies of a channel is as mixed as these two sums allow is the mechanism behind the random coding proof that coherent information is an achievable rate~\cite{Llo97,Sho02,Dev05,HHWY08}. In the range $|A^c|\ln d<\sum_{i\in A}(h_i-g_i)$ the formula for $S$ is the decoupling statement of those proofs. We give a short proof of the two sided statement, uniform over the regions and over the isometries, and draw its consequences for the curve and for the holographic inequalities; we have not found the statement in this form in the literature. Random tensor networks also turn entropies into minimal cuts, with a term for the entropy of the bulk state, in the limit of large bond dimensions~\cite{HNQTWY16}. Here there is one tensor, its legs have small fixed dimensions, and the large number is the number of legs. In that language the dressed state is one random tensor whose legs carry general link states; networks with non-trivial link states have been studied in the limit of large bond dimensions~\cite{CLPWW24}. Noise on Hawking radiation has been studied in circuit models~\cite{AB20} and for the decoding problem of Hayden and Preskill~\cite{BK21}. A semiclassical argument indicates that mild noise in collecting the radiation delays the Page time and leaves the basic shape of the curve unchanged~\cite{ACMP25}; for random states the formula below gives the new crossing point. Whether typical states obey the holographic inequalities is asked in~\cite{GH26}; for states with no noise see also~\cite{Shm26b}, and for their R\'enyi entropies~\cite{Shm26c}.
+
+\section{Setting and results}\label{sec:setting}
+
+\subsection{Dressed random states}
+\phantomsection\label{nt:V}There are $V$ sites, each of dimension $d\ge2$, and $\psi$ is a unit vector of $(\mathbb C^d)^{\otimes V}$ chosen uniformly at random. We put $D=d^V$. \phantomsection\label{nt:W}Site $i$ carries an isometry $W_i$ from $\mathbb C^d$ into a tensor product of $k$ spaces, the pieces of the site, each of dimension at most $m$, so that the space of a site has dimension at most $N=m^k$. The dressed state is
+\[
+\Psi=(W_1\otimes\dots\otimes W_V)\,\psi .
+\]
+\phantomsection\label{nt:X}A piece is a pair (site, number), $\mathcal L$ is the set of all $kV$ pieces, and for $X\subset\mathcal L$ we write $Y=\mathcal L\setminus X$ and $X_i$, $Y_i$ for the pieces of site $i$ in $X$ and in $Y$. $S(X)$ is the entropy of the reduced state of $\Psi$ on $X$.
+
+The local data \phantomsection\label{nt:sigma}are the states $\sigma_i=W_iW_i^\dagger/d$: the image of the maximally mixed state of site $i$. We write $\sigma_{X_i}$ for its reduced state on $X_i$, and set
+\phantomsection\label{nt:ab}\begin{equation}\label{eq:ab}
+a(X)=\sum_{i=1}^VS(\sigma_{X_i}),\qquad b(X)=a(Y),\qquad\mu(X)=\min\big(a(X),b(X)\big).
+\end{equation}
+An empty $X_i$ contributes nothing, and a full one contributes $\ln d$.
+
+\begin{thm}[entropies]\label{thm:entropy}
+Fix $d$, $k$, $m$. There is a constant $C$ such that for every $V\ge2$ and all isometries, with probability at least $1-C\exp(-d^V/(CV^4))$, all $X\subset\mathcal L$ satisfy
+\[
+\mu(X)-C\sqrt{V\ln V}\ \le\ S(X)\ \le\ \mu(X)+C\,\frac{\ln V}{V}.
+\]
+\end{thm}
+
+\phantomsection\label{nt:t}We also allow global noise of strength $1-t$ before the isometries, $t\in[0,1]$: let $\rho$ be the image of $t\,\psi\psi^\dagger+(1-t)1/D$ under $\bigotimes_iW_i\,\cdot\,W_i^\dagger$.
+
+\begin{thm}[average purity]\label{thm:purity}
+For every $V$, all isometries, every $t\in[0,1]$ and every $X\subset\mathcal L$,
+\phantomsection\label{nt:Lam}\[
+\E\,\Tr\rho_X^2=\Big(1-\frac{t^2}{D+1}\Big)\Lambda(X)+\frac{t^2D}{D+1}\,\Lambda(Y),\qquad\Lambda(X)=\prod_{i=1}^V\Tr\sigma_{X_i}^2 .
+\]
+\end{thm}
+
+So the entropy $-\ln\E\,\Tr\rho_X^2$ is, up to $\ln(2/t^2)$, the smaller of $-\ln\Lambda(X)$ and $-\ln\Lambda(Y)$, the same rule with entropies of order two.
+
+\section{The average purity}\label{sec:purity}
+
+\phantomsection\label{nt:Pi}Let $W=\bigotimes_iW_i$ and let $\Pi=WW^\dagger=D\,\bigotimes_i\sigma_i$ be the projector on its image. \phantomsection\label{nt:F}For two copies of a space, $\F$ exchanges them, and $\F_X$ exchanges only the factors in $X$. The second moment of a uniform unit vector is $\E(\psi\psi^\dagger)^{\otimes2}=(1+\F)/(D(D+1))$, so
+\begin{equation}\label{eq:second}
+\E\,(\Psi\Psi^\dagger)^{\otimes2}=\frac{(\Pi\otimes\Pi)\,(1+\F_X\F_Y)}{D(D+1)} .
+\end{equation}
+
+\begin{lem}\label{lem:second}
+Let $R$ be a projector which is a product of a projector on $X$ and one on $Y$, let $M=R\,\Pi R$, and let $\tilde\rho_X=\Tr_Y(R\,\Psi\Psi^\dagger R)$. Then
+\[
+\E\,\Tr\tilde\rho_X^2=\frac{\Tr(\Tr_YM)^2+\Tr(\Tr_XM)^2}{D(D+1)} .
+\]
+\end{lem}
+\begin{proof}
+We have $\Tr\tilde\rho_X^2=\Tr\big[(R\Psi\Psi^\dagger R)^{\otimes2}\F_X\big]$. Insert~\eqref{eq:second}. The exchanges commute with $R\otimes R$, and $\F_X\F_Y\F_X=\F_Y$, so the average is $\Tr\big[(M\otimes M)(\F_X+\F_Y)\big]/(D(D+1))$. Finally $\Tr[(M\otimes M)\F_X]=\Tr(\Tr_YM)^2$, and the same with $X$ and $Y$ exchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:purity}]
+\phantomsection\label{nt:omega}Put $\omega=\bigotimes_i\sigma_{X_i}$ and $\tau=\bigotimes_i\sigma_{Y_i}$. With $R=1$ we have $M=\Pi$, $\Tr_Y\Pi=D\omega$ and $\Tr_X\Pi=D\tau$, so the pure state has average purity $D(\Tr\omega^2+\Tr\tau^2)/(D+1)$. The average of $\Psi\Psi^\dagger$ is $\Pi/D$, so the average of its reduced state on $X$ is $\omega$. The reduced state of $\rho$ is $t$ times that of $\Psi\Psi^\dagger$ plus $(1-t)\,\omega$, hence $\E\,\Tr\rho_X^2$ is $t^2$ times the pure value plus $(1-t^2)\Tr\omega^2$.
+\end{proof}
+
+\section{Proof of the entropy theorem}\label{sec:proof}
+
+\subsection{Upper bound}
+\phantomsection\label{nt:psii}Let $\psi_i$ be the reduced state of $\psi$ on site $i$. By concentration on the sphere~\cite{Led01}, $\|\psi_i-1/d\|_1\le V^{-2}$ for all $i$ except with probability $C\exp(-D/(CV^4))$. The reduced state of $\Psi$ on $X_i$ is the image of $\psi_i$ under a fixed channel, whose value at $1/d$ is $\sigma_{X_i}$. By the continuity of entropy~\cite{Aud07} its entropy is within $C\ln V/V^2$ of $S(\sigma_{X_i})$. Subadditivity gives $S(X)\le a(X)+C\ln V/V$. Since $\Psi$ is pure, $S(X)=S(Y)\le a(Y)+C\ln V/V$.
+
+\subsection{Typical eigenvalues}
+\begin{lem}\label{lem:typical}
+\phantomsection\label{nt:delta}Let $\omega$ be a product of $V$ states, each on a space of dimension at most $N$, let $0\le\delta\le N^2$, and let $P$ be the spectral projector of $\omega$ on the eigenvalues not above $e^{-S(\omega)+\delta V}$. Then $\Tr\,\omega(1-P)\le e^{-\delta^2V/(2N^2)}$.
+\end{lem}
+\begin{proof}
+For one state with eigenvalues $\lambda_j$ and entropy $h$, and $f(s)=\ln\sum_j\lambda_j^{1+s}$ with $0\le s\le1$, we have $f(0)=0$, $f'(0)=-h$, and $f''(s)$ is the variance of $\ln\lambda$ under the weights proportional to $\lambda_j^{1+s}$. It is at most $\sum\lambda_j^{1+s}\ln^2\lambda_j/\sum\lambda_j^{1+s}\le N\cdot N\max_{[0,1]}x\ln^2x\le N^2$. So $f(s)\le-sh+s^2N^2/2$. Adding over the factors, $\Tr\omega^{1+s}\le\exp(-sS(\omega)+Vs^2N^2/2)$. The trace of $\omega(1-P)$ is at most $e^{s(S(\omega)-\delta V)}\Tr\omega^{1+s}$. Take $s=\delta/N^2$.
+\end{proof}
+
+\subsection{Lower bound}
+Fix $X$, take $\omega$, $\tau$ as above, so that $S(\omega)=a(X)$ and $S(\tau)=b(X)$, and let $P$ and $Q$ be the projectors of Lemma~\ref{lem:typical} for $\omega$ and for $\tau$. \phantomsection\label{nt:p}Put $\tilde\Psi=(P\otimes Q)\Psi$ and $p=\|\tilde\Psi\|^2$. Since $1-P\otimes Q\le(1-P)+(1-Q)$ and $\E\Psi\Psi^\dagger=\bigotimes_i\sigma_i$,
+\phantomsection\label{nt:eta}\[
+\E(1-p)\le\Tr\omega(1-P)+\Tr\tau(1-Q)\le\eta=2e^{-\delta^2V/(2N^2)} .
+\]
+\phantomsection\label{nt:Z}Let $Z=\Tr\tilde\rho_X^2$ with $\tilde\rho_X=\Tr_Y\tilde\Psi\tilde\Psi^\dagger$. In Lemma~\ref{lem:second} with $R=P\otimes Q$ we have $\Tr_YM\le P(\Tr_Y\Pi)P=D\,P\omega P$, so $\Tr(\Tr_YM)^2\le D^2\Tr(P\omega P)^2\le D^2e^{-a(X)+\delta V}$, and likewise for the other term. Hence
+\begin{equation}\label{eq:Z}
+\E Z\le e^{\delta V}\big(e^{-a(X)}+e^{-b(X)}\big)\le2e^{\delta V-\mu(X)} .
+\end{equation}
+On the event $G=\{p\ge1/2\}$, the normalised state $\tilde\Psi/\sqrt p$ is within trace distance $T=\sqrt{1-p}$ of $\Psi$. The entropy of order one is at least that of order two, so by continuity~\cite{Aud07}
+\[
+S(X)\ge-\ln Z-3\ln2-TV\ln N .
+\]
+The probability of the complement of $G$ is at most $2\eta$, and $\E T\le\sqrt\eta$. Jensen's inequality on $G$ gives $\E\big(1_G(-\ln Z)\big)\ge\Pr(G)\big(-\ln\E Z+\ln\Pr(G)\big)$. Choose $\delta=2N\sqrt{\ln V/V}$, so that $\eta=2/V^2$. Since $\mu(X)\le V\ln N$, these bounds give, for $V\ge3$,
+\[
+\E\,S(X)\ge\mu(X)-2N\sqrt{V\ln V}-C .
+\]
+
+\subsection{Concentration}
+If the space of $X$ or of $Y$ has dimension at most $2$, then $\mu(X)\le\ln2$ and there is nothing to prove. Otherwise the entropy of a pure state on the two spaces is a Lipschitz function of the state with constant at most $\sqrt8\,V\ln N$~\cite{HLW06}, so by L\'evy's lemma $S(X)\ge\E S(X)-1$ except with probability $\exp(-D/(CV^2))$. There are at most $2^{kV}$ sets $X$, and the union of these events still has probability at most $C\exp(-D/(CV^4))$. This ends the proof of Theorem~\ref{thm:entropy}.
+
+
+Figure~\ref{fig:allregions} compares the two sides for every set of pieces of small systems with random isometries. At these sizes the entropy lies below $\mu(X)$ by a visible amount, which grows more slowly than the entropy itself (Figure~\ref{fig:gaps}), and it varies little from one random state to the next (Figure~\ref{fig:samples}).
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.6\linewidth]{fig/allregions.pdf}
+\caption{Every non-trivial set $X$ of pieces for $V=4$ and $V=6$ qubit sites, each split into two qubits by a random isometry: the entropy of one random state against $\mu(X)$.}\label{fig:allregions}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/gaps.pdf}
+\caption{Depolarised qubits. The largest distance over region sizes between the entropy of one random state and the limit, per site.}\label{fig:gaps}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/samples.pdf}
+\caption{The entropy of three regions in $40$ random states of $8$ qubits with depolarising rate $0.1$.}\label{fig:samples}
+\end{figure}
+
+\FloatBarrier
+\section{The graph}\label{sec:graph}
+
+\phantomsection\label{nt:R}Let $R_i$ be a copy of site $i$, maximally entangled with it, and apply $W_i$. The result is a pure state on $R_i$ and the $k$ pieces, whose reduced state on the pieces is $\sigma_i$. Purity gives $S(\sigma_{Y_i})=S(R_iX_i)$, so $b(X)=\sum_iS(R_iX_i)$: the two sums of the theorem differ by whether the reference is counted with the region.
+
+\begin{cor}[gluing]\label{cor:glue}
+Suppose that for every $i$ the entropies of the state on $R_i$ and the pieces of site $i$ are the minimal cuts of a weighted graph $G_i$. Then $\mu$ is the minimal cut function of the graph obtained by identifying the vertices $R_i$ of all the $G_i$ into one internal vertex.
+\end{cor}
+\begin{proof}
+A cut that separates $X$ from $Y$ either leaves the centre on the side of $Y$ or puts it with $X$. In the first case the best cut is the sum of the best cuts of the $G_i$ for $X_i$, which is $a(X)$; in the second it is the sum for $R_iX_i$, which is $b(X)$.
+\end{proof}
+
+For $k=2$ the hypothesis always holds, because the entropies of a pure state of three parties are those of a triangle (Figure~\ref{fig:triangle}). \phantomsection\label{nt:xyb}Call the two pieces $B_i$ and $F_i$. The weights are
+\[
+x_i=\tfrac12I(R_i{:}B_i),\qquad y_i=\tfrac12I(R_i{:}F_i),\qquad\beta_i=\tfrac12I(B_i{:}F_i),
+\]
+with $x_i+y_i=\ln d$, $x_i+\beta_i=S(B_i)$ and $y_i+\beta_i=S(F_i)$. Figures~\ref{fig:bulk} and~\ref{fig:cuts} show the graph and its two kinds of cut, and Figure~\ref{fig:weights} the weights for two channels.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.55\linewidth]{fig/triangle.pdf}
+\caption{The three weights of one site. $R$ is the reference, $B$ and $F$ the two pieces.}\label{fig:triangle}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.66\linewidth]{fig/bulk.pdf}
+\caption{The graph for three sites. The centre is internal, the pieces are on the boundary.}\label{fig:bulk}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.95\linewidth]{fig/cuts.pdf}
+\caption{The two kinds of cut for the set $X$ of shaded pieces. The minimal cut takes the cheaper one.}\label{fig:cuts}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\linewidth]{fig/weights.pdf}
+\caption{The weights of one qubit site as functions of the noise rate. For depolarising noise $y$ and $\beta$ coincide.}\label{fig:weights}
+\end{figure}
+
+\begin{cor}[holographic inequalities]\label{cor:holo}
+Let $k=2$. For every $d$, $t\in[0,1]$ and isometries, with high probability the entropies of $\rho$, with the purifying system $O$ as a party, are within $C\sqrt{V\ln V}$ of minimal cuts of a graph. Hence every holographic entropy inequality, with any grouping of the pieces and $O$ into parties, holds up to $C'\sqrt{V\ln V}$, where $C'$ depends also on the inequality.
+\end{cor}
+\begin{proof}
+\phantomsection\label{nt:O}For $X\subset\mathcal L$ the reduced state of $\rho$ is $t$ times that of $\Psi$ plus $(1-t)\,\omega$. The entropy of a mixture lies between the average of the two entropies and that average plus $\ln2$, so by Theorem~\ref{thm:entropy}
+\[
+S_\rho(X)=t\,\mu(X)+(1-t)\,a(X)+O\big(\sqrt{V\ln V}\big),\qquad S_\rho(X\cup O)=S_\rho(Y).
+\]
+The term $t\mu$ is the graph above with weights multiplied by $t$. The term $(1-t)\,a$ is the same graph, multiplied by $1-t$, with the centre renamed $O$: then $X$ alone costs $a(X)$ and $X\cup O$ costs $b(X)$. A sum of cut functions of graphs is a cut function of a graph.
+\end{proof}
+
+So global noise moves a part of the centre from the interior of the graph to its boundary, where it is the purifier.
+
+\subsection{Any number of pieces}
+An entropy inequality is holographic if it holds for the minimal cuts of every weighted graph. For a fixed number of parties these inequalities cut out exactly the entropy vectors that graphs realise, and the set of those is symmetric under exchanging a party with the purifying system~\cite{BNOSSW15}. So a state obeys all of them if and only if its entropies are minimal cuts.
+
+\begin{thm}[local dressing decides]\label{thm:iff}
+Let $V\ge2$ and let $k$ be arbitrary.
+\begin{enumerate}
+\item The function $\mu$ obeys every holographic inequality, for all groupings of the pieces into parties, if and only if the state on $R_i$ and the pieces of site $i$ does so for every site $i$.
+\item Suppose that all sites carry the same isometry. If the state of one site violates a holographic inequality, there is $\kappa>0$, independent of $V$, such that for large $V$ with high probability $\Psi$ violates it by at least $\kappa V$. If it violates none, then with high probability $\Psi$ obeys each of them up to $C'\sqrt{V\ln V}$, where $C'$ depends also on the inequality.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Let $A$ be a set of at most $V/2$ sites and let $X$ consist of pieces of sites in $A$. Each site outside $A$ contributes $0$ to $a(X)$ and $\ln d$ to $b(X)$, and by the Araki--Lieb inequality $S(\sigma_{X_i})-S(\sigma_{Y_i})=S(\sigma_{X_i})-S(R_iX_i)\le\ln d$. Hence $a(X)-b(X)\le|A|\ln d-(V-|A|)\ln d\le0$, and
+\[
+\mu(X)=\sum_{i\in A}S(\sigma_{X_i}).
+\]
+For the first part, sufficiency is Corollary~\ref{cor:glue}. For necessity take $A$ to be one site and all parties inside it: then $\mu(X)=S(\sigma_{X_i})$, so the values of $\mu$ are the entropies of the state of that site.
+
+For the second, write the inequality as $Q\ge0$, where $Q$ is a fixed linear combination of the entropies of unions of parties, and suppose that $Q=-\varepsilon<0$ on the state of one site. Let $A$ have $\lfloor V/2\rfloor$ sites, and let each party be the union over $A$ of the pieces it has at one site. By the display $Q(\mu)=-\lfloor V/2\rfloor\varepsilon$, and Theorem~\ref{thm:entropy} gives $Q(S)=Q(\mu)+O(\sqrt{V\ln V})$ for the entropies of $\Psi$. The last statement follows from the first part and Theorem~\ref{thm:entropy}.
+\end{proof}
+
+So with more pieces, and the same isometry at every site, whether these radiation states are holographic is a question about a single site, however large the system. A simple example that fails is three copies of each qubit, $W|a\rangle=|a\rangle|a\rangle|a\rangle$ for $a=0,1$. The state of a site and its reference is $(|0000\rangle+|1111\rangle)/\sqrt2$. Every proper non-empty part of it has entropy $\ln2$, so for the three pieces $I_3=3\ln2-3\ln2+\ln2>0$, against monogamy of mutual information. By the theorem a random state of $V$ sites copied in this way violates monogamy by an amount of order $V$. Here one can see it directly. Let each party be one copy of the qubits of the sites in $A$. One or two parties have the Shannon entropy of $|\psi|^2$ on $A$, and all three have the entropy of $\psi$ on $A$. So $I_3$ equals the entropy of $A$ in $\psi$, which for a small set $A$ is close to $|A|\ln2$.
+
+\section{Order two: an exact criterion}\label{sec:two}
+
+The entropy $S_2(X)=-\ln\E\,\Tr\rho_X^2$ is not the von Neumann entropy of anything. For general states the entropies of order two obey no linear inequality beyond non-negativity, not even subadditivity~\cite{LMW13}. For sites split in two one can say exactly when it obeys every holographic inequality, and for sites split in three when it obeys subadditivity and monogamy. \phantomsection\label{nt:alpha}For one site put $\alpha=\Tr\sigma_B^2$ and $\chi=\Tr\sigma_F^2$.
+
+\begin{thm}[criterion]\label{thm:qubit}
+Let $k=2$, with pieces of any dimensions, and $t\in(0,1]$. Consider $S_2$ on sets of pieces and $O$, with $S_2(X\cup O)=S_2(Y)$.
+\begin{enumerate}
+\item If $d\,\alpha_i\chi_i\le1$ for every site, then $S_2$ is holographic, for every $V$.
+\item If $d\,\alpha_i\chi_i>1$ for some site $i$, then $S_2(B_i)+S_2(F_i)<S_2(B_iF_i)$ for every $V$ above a number that depends only on $d$, $\alpha_i$ and $\chi_i$.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}[number of levels]\label{thm:levels}
+The inequality $d\,\alpha\chi\le1$ holds for every isometry of $\mathbb C^d$ into two systems if and only if $d\le6$.
+\end{thm}
+
+So if $d\le6$ and every site is split in two, the entropy of order two obeys every holographic inequality, whatever the isometries, the number of sites and the global noise. From seven levels on it need not even be subadditive.
+
+\subsection{The criterion}
+\begin{proof}[Proof of Theorem~\ref{thm:qubit}]
+\phantomsection\label{nt:J}Let $J$ be the state on $R\otimes B$, where $R$ is the reference of the site. By purity $\chi=\Tr J^2$, and $\alpha=\Tr\sigma_B^2$ with $\sigma_B=\Tr_RJ$. The inequality $J\le d\,(1\otimes\sigma_B)$ gives $\chi\le d\,\alpha$, and the Cauchy--Schwarz inequality over $R$ gives $\alpha\le d\,\chi$. \phantomsection\label{nt:Dt}Put $D_t=(D+1)/t^2-1\ge D$ and $c=D_t/(D_t+1)=1-t^2/(D+1)$. Theorem~\ref{thm:purity} says that
+\[
+\E\,\Tr\rho_X^2=c\,\Lambda(X)\Big(1+\frac{D\,\Lambda(Y)}{D_t\,\Lambda(X)}\Big).
+\]
+\phantomsection\label{nt:nu}Give the pieces of site $i$ the weights
+\[
+z_{B_i}=\tfrac12\ln\frac{d\,\chi_i}{\alpha_i},\qquad z_{F_i}=\tfrac12\ln\frac{d\,\alpha_i}{\chi_i},
+\]
+which are non-negative and add to $\ln d$, and let $z(X)$ be the sum of the weights in $X$. Put $\nu_i(X_i)=\nu_i=-\tfrac12\ln(d\,\alpha_i\chi_i)$ if $X_i$ is one piece and $\nu_i(X_i)=0$ otherwise. The four cases for a site are
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$X_i$ & $\emptyset$ & $B_i$ & $F_i$ & both\\
+\midrule
+$\Tr\sigma_{X_i}^2$ & $1$ & $\alpha_i$ & $\chi_i$ & $1/d$\\
+$\Tr\sigma_{Y_i}^2$ & $1/d$ & $\chi_i$ & $\alpha_i$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and in each of them $-\ln\Tr\sigma_{X_i}^2=z(X_i)+\nu_i(X_i)$ and $d\,\Tr\sigma_{Y_i}^2/\Tr\sigma_{X_i}^2=e^{2z(X_i)}$. Multiplying over the sites, $-\ln\Lambda(X)=z(X)+\sum_i\nu_i(X_i)$ and $D\Lambda(Y)/\Lambda(X)=e^{2z(X)}$. Hence
+\begin{equation}\label{eq:split}
+S_2(X)=\ln\frac{D_t+1}{e^{z(X)}+D_te^{-z(X)}}+\sum_i\nu_i(X_i).
+\end{equation}
+If all $\nu_i$ are non-negative, the second term is the cut function of the graph with one edge of weight $\nu_i$ between $B_i$ and $F_i$. For the first term give $O$ the weight $L-V\ln d\ge0$, where $L=\ln D_t$; then it is $f(z)$ with $f(z)=\ln\big((D_t+1)/(e^z+D_te^{-z})\big)=f(L-z)$, and complementary sets get the same value. Now $f(0)=0$ and $f'(z)=\tanh(L/2-z)$, which on $[0,L/2]$ is non-negative, decreasing and concave. So $f(z)/z=\int_0^1f'(sz)\,ds$ is decreasing and concave. This is the hypothesis of the criterion for functions of an additive weight~\cite{CSWZ24,CS22,FHC22}, in the form used in~\cite{Shm26c}: such a function is a positive combination of the functions $z\mapsto\min(z,L-z)\,\big(L-\max(\min(z,L-z),\ell)\big)$, $0\le\ell\le L/2$, each of which is a limit of entropies of symmetric graphs. A sum of holographic functions is holographic, and so is a grouping of parties. This is the first part.
+
+For the second, Theorem~\ref{thm:purity} shows that as $V$ grows, whatever the other sites are, $S_2(B_i)\to-\ln\alpha_i$, $S_2(F_i)\to-\ln\chi_i$ and $S_2(B_iF_i)\to\ln d$.
+\end{proof}
+
+\subsection{Seven levels and more}
+\phantomsection\label{nt:ir}Let $r=\lceil d/2\rceil$, let $B$ have the basis $|1\rangle,\dots,|r\rangle$ and $F$ the basis $|0\rangle,\dots,|d-r\rangle$, and let
+\[
+W|a\rangle=\begin{cases}|a\rangle_B\,|0\rangle_F,&a\le r,\\ |1\rangle_B\,|a-r\rangle_F,&a>r.\end{cases}
+\]
+Half of the levels go to $B$ and the other half to $F$. Then $\alpha=\big(r-1+(d-r+1)^2\big)/d^2$ and $\chi=(r^2+d-r)/d^2$. So $d\,\alpha\chi$ equals $(d+2)(d+6)/(16d)$ for even $d$ and $(d^2+4d-1)^2/(16d^3)$ for odd $d$. The first exceeds $1$ for $d\ge8$, because the difference of numerator and denominator is $(d-2)(d-6)$. The second exceeds $1$ for $d\ge7$, because that difference is $(d-1)^2(d^2-6d+1)$. At $d=6$ the isometry gives exactly $1$. The state on $BF$ is diagonal here, uniform on $d$ points of a grid. So the threshold is already there for classical distributions: the collision entropy of a uniform distribution on $d$ points of a product set is subadditive if $d\le6$, and need not be if $d\ge7$.
+
+\subsection{Six levels and fewer}
+The other half of Theorem~\ref{thm:levels} rests on two bounds that hold for every $d$. \phantomsection\label{nt:pb}Let $p_b$ be the eigenvalues of $\sigma_B$, let $p_1\ge\dots\ge p_\ell$ be those above $1/d$, and let $\xi$ be the sum of the others. For $j/d\le y\le(j+1)/d$ put $q(y)=j/d^2+(y-j/d)^2$.
+
+\begin{lem}\label{lem:qubit}
+We have $\alpha\le\sum_{b\le\ell}p_b^2+q(\xi)$ and
+\[
+\chi\le\sum_{b\le\ell}q(p_b)+\frac2d\sum_{b\le\ell}(b-1)\,p_b+\frac{2\ell\,\xi}d+\xi^2 .
+\]
+\end{lem}
+\begin{proof}
+Take the blocks $J_{bc}$ of $J$ in an eigenbasis of $\sigma_B$. They are operators on $R$, with $\sum_bJ_{bb}=\Tr_BJ=1/d$. So $0\le J_{bb}\le1/d$ and $\Tr J_{bb}=p_b$. Among such operators $\Tr J_{bb}^2$ is largest when all eigenvalues but one are $0$ or $1/d$, which gives $\Tr J_{bb}^2\le q(p_b)$. By positivity $\|J_{bc}\|_2^2\le\|J_{bb}\|\,\Tr J_{cc}$, and $\|J_{bb}\|\le\min(p_b,1/d)$. For two eigenvalues above $1/d$ with $b<c$ this gives $\|J_{bc}\|_2^2\le p_c/d$. For one above and one below it gives $p_c/d$ with $c$ the small one. For two small ones it gives $p_bp_c$, and on the diagonal $q(p_b)\le p_b^2$, so that together the small block contributes at most $\xi^2$. Summing $\chi=\sum_{b,c}\|J_{bc}\|_2^2$ gives the second bound. For the first, the squares of numbers in $[0,1/d]$ with sum $\xi$ add to at most $q(\xi)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:levels} for $d\le6$]
+If $\ell=0$, then $\alpha\le q(1)=1/d$ and $\chi\le1$. For $1\le\ell<d$ cut the set of possible $(p_1,\dots,p_\ell,\xi)$ into the cells on which each of the numbers lies in one interval $[j/d,(j+1)/d]$. On a cell the two bounds of Lemma~\ref{lem:qubit} are quadratic polynomials, so their product has degree four. A cell is a polytope with rational corners. Triangulate it. On a simplex a polynomial is at most its largest coefficient in the Bernstein basis of that simplex, and these coefficients are rational numbers. For $d=2,\dots,6$ there are $2$, $8$, $18$, $34$ and $59$ cells. After at most a few bisections of edges all coefficients of $d$ times the product are at most $1$, in exact rational arithmetic. The program also checks that the simplices fill each cell. For $d=7$ it fails, as it has to.
+\end{proof}
+
+The equality at $d=6$ shows that there is no room to spare.
+
+\subsection{Three pieces}
+\phantomsection\label{nt:three}With three pieces the same question has the same kind of answer. Here holography asks for two inequalities, subadditivity and monogamy of mutual information: for any three disjoint groups of pieces and $O$, the entropies of their unions are minimal cuts of a graph exactly when these two hold~\cite{BNOSSW15}.
+
+\begin{thm}[three pieces]\label{thm:three}
+Let $k=3$, with pieces of any dimensions, and $t\in(0,1]$.
+\begin{enumerate}
+\item Suppose that at every site the entropies of order two of the state on $R_i$ and the three pieces satisfy subadditivity and monogamy. Then $S_2$ on sets of pieces and $O$ satisfies both, for every $V$.
+\item Suppose that $t=1$ and that the state of some site violates one of the two. Then $S_2$ violates it for every $V$ above a number that depends only on $d$ and on the size of the violation.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+We begin with the second part. Let $X$ consist of pieces of site $i$, and let $U$ be all the pieces of all the other sites. By Theorem~\ref{thm:purity} at $t=1$, $S_2(X)$ tends to the entropy of order two of $\sigma_{X_i}$ as $V$ grows, and $S_2(X\cup U)$ tends to that of $\sigma_{Y_i}$, which is the entropy of $R_iX_i$. Both limits are uniform in the site: the purities $\Tr\sigma_{X_i}^2$ and $\Tr\sigma_{Y_i}^2$ differ by at most a factor $d$, and every other site gives a factor $1/d$ to the smaller of the two terms of the average purity, so its ratio to the larger one is at most $d^{2-V}$. So $U$ plays the part of $R_i$, and a violated inequality of the site is violated by these groups.
+
+For the first part, Theorem~\ref{thm:purity} says that $\E\,\Tr\rho_X^2$ is proportional to $e^{-a(X)}+\kappa e^{-b(X)}$ with $\kappa=t^2D/(D+1-t^2)\le1$, where $a$ and $b$ are now the sums of entropies of order two. Put $\bar a=(a+b)/2$ and $z=(b-a)/2+\tfrac12\ln(1/\kappa)$, and for sets with $O$ put $\bar a(X\cup O)=\bar a(Y)$ and $z(X\cup O)=-z(Y)$. Then
+\[
+S_2(X)=\bar a(X)-f(z(X))+\text{const},\qquad f(z)=\ln\cosh z .
+\]
+The entropy vectors of four parties that graphs realise are the positive combinations of seven: the six single edges between two of the parties, and the perfect tensor, in which one leg or three legs have entropy $1$ and two legs have entropy $2$~\cite{BNOSSW15}. So the state of a site is such a combination, with weights $w\ge0$ on the edges and $\nu\ge0$ on the tensor. An edge between two pieces adds its cut to $\bar a$ and nothing to $z$. An edge between $R_i$ and a piece $B$ adds a constant to $\bar a$, and to $z$ it adds $w/2$ when $B$ is outside $X$ and $-w/2$ when $B$ is inside. To $\bar a$ the tensor adds $\nu/2$, and $\nu$ more when one or two pieces of the site are in $X$. To $z$ it adds $\nu/2$ when at most one is, and $-\nu/2$ otherwise.
+
+\emph{Monogamy.} Let $\Omega_1,\dots,\Omega_4$ divide the pieces and $O$ into four groups, and write $z_\emptyset$, $z_r$ and $z_{qr}$ for the values of $z$ on $\emptyset$, on $\Omega_r$ and on $\Omega_q\cup\Omega_r$. On unions of groups $z$ changes sign under complements. Its value is a sum of two kinds of terms. A term $\ell_r\ge0$ counts as $-\ell_r$ if $\Omega_r\subset X$ and as $+\ell_r$ if not. A term $\zeta_r\ge0$ counts as $+\zeta_r$ if at most one of the three groups other than $\Omega_r$ lies in $X$, and as $-\zeta_r$ if not. Edges to the reference, tensors with two or three pieces in one group and the shift $\frac12\ln(1/\kappa)$, which belongs to the group of $O$, are of the first kind. Tensors with their pieces in three different groups are of the second. With $\bar a$ normalised to vanish on the empty set, its mutual information of order three vanishes for every term of the site, so that of $S_2$ is $-F$, where
+\[
+F=\sum_{r=1}^4f(z_r)-f(z_\emptyset)-\sum_{r=2}^4f(z_{1r}).
+\]
+We show $F\ge0$. Fix $q$. Because $f$ is even, the last sum may be replaced by $\sum_{r\ne q}f(z_{qr})$, and therefore
+\[
+\frac{\partial F}{\partial\zeta_q}=\sum_{r\ne q}\big(\tanh z_r-\tanh z_{qr}\big)-\big(\tanh z_\emptyset-\tanh z_q\big).
+\]
+Put $\varphi(\xi)=\tanh(\ell_q+\xi)+\tanh(\ell_q-\xi)$, a non-negative even function that decreases in $|\xi|$. Here $z_q=z_\emptyset-2\ell_q$, so the last bracket is $\varphi(z_\emptyset-\ell_q)$. For $r\ne q$ one finds $z_r-z_{qr}=2\ell_q+2\sum_{s\ne q,r}\zeta_s\ge2\ell_q$, so the bracket with $r$ is at least $\varphi(z_r-\ell_q)$. Finally $z_r-\ell_q=(z_\emptyset-\ell_q)-2\ell_r$ and $0\le\ell_r\le z_\emptyset-\ell_q$, because $z_\emptyset$ is the sum of all the terms. So $|z_r-\ell_q|\le z_\emptyset-\ell_q$, and $\partial F/\partial\zeta_q\ge3\varphi(z_\emptyset-\ell_q)-\varphi(z_\emptyset-\ell_q)\ge0$.
+
+It remains to treat $\zeta_1=\dots=\zeta_4=0$. Then $F$ is the third difference of $f(z_\emptyset-2\xi)$ with steps $\ell_1,\ell_2,\ell_3$, that is
+\[
+F=16\int_0^{\ell_1}\!\!\int_0^{\ell_2}\!\!\int_0^{\ell_3}\frac{\tanh\upsilon}{\cosh^2\upsilon}\,d\xi_1d\xi_2d\xi_3,\qquad \upsilon=z_\emptyset-2(\xi_1+\xi_2+\xi_3).
+\]
+For $\xi_r$ uniform and independent, $\upsilon$ has a density that is symmetric about $\ell_4$ and decreases away from it, since a convolution of symmetric unimodal densities is again symmetric and unimodal (Wintner). Since $\ell_4\ge0$ and the integrand is odd in $\upsilon$ and positive for $\upsilon>0$, the integral is non-negative.
+
+\emph{Subadditivity.} Now let $\Omega_1,\Omega_2,\Omega_3$ divide the pieces and $O$. The terms are $\ell_1,\ell_2,\ell_3$ and one term $\zeta$ of the second kind, from the tensors with a piece in each group. Those tensors add at least $2\zeta$ to the mutual information of $\Omega_1$ and $\Omega_2$ computed from $\bar a$, and nothing else makes it negative. So the mutual information of $S_2$ is at least $K=2\zeta+f(z_\emptyset)+f(z_{12})-f(z_1)-f(z_2)$. Here
+\[
+\frac{\partial K}{\partial\zeta}=2+\tanh z_\emptyset-\tanh z_1-\tanh z_2-\tanh z_{12}\ge0,
+\]
+since $z_1\le z_\emptyset$ and $\tanh\le1$. At $\zeta=0$, $K$ is a second difference of the convex function $f$, hence non-negative.
+\end{proof}
+
+So through three pieces per site, too, one only has to look at one site. The three qutrit code, a perfect tensor on the site and its reference, passes. A site that fails is a pair of qubits read in the computational basis with the first result written twice, $W|x\rangle|y\rangle=|x\rangle|x\rangle|x\,y\rangle$: its three pieces have mutual information of order three $\ln2>0$, and by the theorem so does $S_2$ for large systems.
+
+The number three cannot be raised: the first part of Theorem~\ref{thm:three} fails with four pieces, and at every size. Let the site have two levels and four qubits, with
+\[
+W|r\rangle=2^{-1/2}\sum_{u\in\{0,1\}}|u,\,u,\,u+r,\,u+r\rangle ,
+\]
+the sums being taken modulo two. In units of $\ln2$ the entropies of order two of the state on the site and its reference are $1$ for the reference and for each qubit, $1$ for the first two qubits and for the last two, $2$ for every other pair and for every three qubits, and $1$ for all four. These are the minimal cuts of a tree: a centre joined to the reference and to two further vertices, one joined to the first two qubits and the other to the last two, all edges of weight $\ln2$. So the site satisfies every holographic inequality.
+
+Take $V$ sites and no global noise. Let $G_1$, $G_2$, $G_3$ be the third, the second and the fourth qubit of the first site, the fourth group being everything else. With $x=2^{-V}$, Theorem~\ref{thm:purity} gives the average purities $1/2$ for each of $G_1$, $G_2$, $G_3$, and
+\[
+\begin{gathered}
+\frac{1+2x}{4(1+x)}\ \text{for}\ G_1G_2\ \text{and}\ G_2G_3,\\
+\frac{1+2x}{2(1+x)}\ \text{for}\ G_1G_3,\qquad \frac{1+4x}{4(1+x)}\ \text{for}\ G_1G_2G_3 .
+\end{gathered}
+\]
+Hence the mutual information of order three computed from $S_2$ is
+\[
+I_3=\ln\frac{(1+2x)^3}{(1+x)^2(1+4x)}>0,
+\]
+because the numerator exceeds the denominator by $3x^2+4x^3$, while monogamy asks $I_3$ to be at most zero. The violation is about $3\cdot4^{-V}$. It is far below the order $V$ of the entropies, as it must be: the leading order is holographic here by the gluing of Corollary~\ref{cor:glue}.
+
+\subsection{Four or more pieces}
+The smallness of this violation is no accident. With any number of pieces per site, strong subadditivity survives exactly and monogamy survives up to a term that vanishes exponentially. The proof needs one inequality for four numbers. Let $\mathsf h(x)=-x\ln x-(1-x)\ln(1-x)$.
+
+\begin{lem}\label{lem:four}
+Let $\varpi_1,\dots,\varpi_4\ge0$ have sum one. Then
+\[
+\sum_{j=1}^4\mathsf h(\varpi_j)\ge\mathsf h(\varpi_1+\varpi_2)+\mathsf h(\varpi_1+\varpi_3)+\mathsf h(\varpi_1+\varpi_4).
+\]
+\end{lem}
+\begin{proof}
+Fix $\varpi_3$ and $\varpi_4$, and move $\varpi_1$ from zero to the fixed sum $\varpi_1+\varpi_2$. The left side minus the right side vanishes at both ends, and its second derivative in $\varpi_1$ is $-1/P_1-1/P_2+1/M_1+1/M_2$, where
+\begin{gather*}
+P_1=\varpi_1(1-\varpi_1),\qquad P_2=\varpi_2(1-\varpi_2),\\
+M_1=(\varpi_1+\varpi_3)(\varpi_2+\varpi_4),\qquad M_2=(\varpi_1+\varpi_4)(\varpi_2+\varpi_3).
+\end{gather*}
+One checks that $M_1+M_2=P_1+P_2+2\varpi_3\varpi_4$ and $M_1M_2-P_1P_2=\varpi_3\varpi_4\Sigma$, where $\Sigma=\varpi_3\varpi_4+(\varpi_1+\varpi_2)(\varpi_3+\varpi_4)+\varpi_1^2+\varpi_2^2$ is at least $P_1+P_2$. Hence
+\[
+(P_1+P_2)M_1M_2-(M_1+M_2)P_1P_2=\varpi_3\varpi_4\bigl[(P_1+P_2)\Sigma-2P_1P_2\bigr]\ge0,
+\]
+so the second derivative is not positive. A concave function that vanishes at both ends is non-negative.
+\end{proof}
+
+\begin{thm}[any number of pieces]\label{thm:many}
+Let the number and the dimensions of the pieces be arbitrary, $t\in(0,1]$, and suppose that at every site the entropies of order two of the state on $R_i$ and the pieces satisfy subadditivity and monogamy. Then for every $V$, $S_2$ on sets of pieces and $O$ is strongly subadditive, and for all disjoint groups $G_1$, $G_2$, $G_3$,
+\[
+I_3(G_1{:}G_2{:}G_3)\le\ln\bigl(1+\kappa d^{-V}\bigr),\qquad\kappa=\frac{t^2D}{D+1-t^2}\le1 .
+\]
+\end{thm}
+\begin{proof}
+The idea is to treat the union of the references as one more party of a single table, to write the entropy as a minimum over one number in $[0,1]$, and to read that number as the probability that the reference is added.
+
+\phantomsection\label{nt:many}\emph{The table.} Let $\mathcal R$ be the union of the $R_i$, and let $v$ be the sum over the sites of the entropies of order two of the states on $R_i$ and the pieces, together with a pair of entropy $\ln(1/\kappa)$ shared by $\mathcal R$ and $O$. Then $v$ is a function of subsets of $\mathcal R$, the pieces and $O$ that takes equal values on a set and its complement and obeys subadditivity and monogamy, hence also strong subadditivity. For a set $Q$ of pieces and $O$ put $\Upsilon(Q)=-\ln\bigl(e^{-v(Q)}+e^{-v(Q\mathcal R)}\bigr)$. Theorem~\ref{thm:purity} says that $S_2(Q)=\Upsilon(Q)-\Upsilon(\emptyset)$, with $\Upsilon(\emptyset)=-\ln(1+\kappa d^{-V})$, and $\Upsilon$ does not change when $Q$ is replaced by the remaining pieces and $O$. One also has
+\begin{equation}\label{eq:variational}
+\Upsilon(Q)=\min_{0\le x\le1}\bigl[(1-x)v(Q)+x\,v(Q\mathcal R)-\mathsf h(x)\bigr],
+\end{equation}
+the minimum being attained at $x_Q=e^{-v(Q\mathcal R)}/\bigl(e^{-v(Q)}+e^{-v(Q\mathcal R)}\bigr)$. For $s\in\{0,1\}$ let $\mathcal R^s$ be $\mathcal R$ if $s=1$ and empty if $s=0$.
+
+\emph{Strong subadditivity.} Let $A$, $B$, $C$ be disjoint, $x=x_{AB}$ and $y=x_{AC}$. Take $u$ uniform on $[0,1]$, let $s$ be one if $u<x$ and $r$ be one if $u<y$, and zero otherwise. Strong subadditivity of $v$ gives
+\[
+v(AB\mathcal R^s)+v(AC\mathcal R^r)\ge v(ABC\mathcal R^{\max(s,r)})+v(A\mathcal R^{\min(s,r)}).
+\]
+The average over $u$ of the left side is $\Upsilon(AB)+\Upsilon(AC)+\mathsf h(x)+\mathsf h(y)$. By~\eqref{eq:variational} the average of the right side is at least $\Upsilon(ABC)+\Upsilon(A)+\mathsf h(\max(x,y))+\mathsf h(\min(x,y))$. The terms $\mathsf h$ cancel, and what is left is strong subadditivity of $\Upsilon$, hence of $S_2$.
+
+\emph{Monogamy.} Let $G_4$ be the pieces and $O$ outside $G_1G_2G_3$. Since $\Upsilon(G_1G_2G_3)=\Upsilon(G_4)$, the quantity $-I_3$ of $S_2$ equals the difference of the two sides of
+\begin{equation}\label{eq:many}
+\Upsilon(G_1G_2)+\Upsilon(G_1G_3)+\Upsilon(G_2G_3)\ge\sum_{r=1}^4\Upsilon(G_r),
+\end{equation}
+plus $\Upsilon(\emptyset)$. So it suffices to prove~\eqref{eq:many}. Write $Q_1,Q_2,Q_3$ for $G_1G_2$, $G_1G_3$, $G_2G_3$. Each belongs to one of the three ways of splitting the four groups into two pairs. For $s\in\{0,1\}^3$ let $c(s)$ be $4$, $1$, $2$, $3$ when $s$ is $000$, $110$, $101$, $011$, and nothing for the other four values. The first step is the inequality
+\begin{equation}\label{eq:eight}
+\sum_{j=1}^3v(Q_j\mathcal R^{s_j})\ge\sum_{r=1}^4v\bigl(G_r\mathcal R^{[r=c(s)]}\bigr),
+\end{equation}
+where $[r=c(s)]$ is one if $r=c(s)$ and zero otherwise. Each term on the left equals $v(\mathcal RT_j)$ for one side $T_j$ of its splitting: $T_j$ is $Q_j$ if $s_j=1$ and the other pair if $s_j=0$. When $c(s)$ is defined, the three sides $T_j$ have the group $G_{c(s)}$ in common, and~\eqref{eq:eight} is monogamy with $\mathcal R$ merged into that group. In the other four cases the three sides are the three pairs among three of the four groups. The two sides of~\eqref{eq:eight} are then symmetric in the four groups, so it is enough to treat $s=100$. Strong subadditivity gives
+\[
+v(G_1G_2\mathcal R)+v(G_1G_2G_3)\ge v(G_1G_2)+v(G_4),
+\]
+monogamy gives
+\[
+v(G_1G_2)+v(G_1G_3)+v(G_2G_3)\ge v(G_1)+v(G_2)+v(G_3)+v(G_1G_2G_3),
+\]
+and the sum of the two is~\eqref{eq:eight}.
+
+The second step is a random $s$. Put $x_j=x_{Q_j}$. We want $s$ with $\Pr(s_j=1)=x_j$ such that the numbers $\varpi_r=\Pr(c(s)=r)$ satisfy $\sum_r\mathsf h(\varpi_r)\ge\sum_j\mathsf h(x_j)$. If $x_1+x_2+x_3\ge2$, give $110$, $101$, $011$, $111$ the probabilities $1-x_3$, $1-x_2$, $1-x_1$, $x_1+x_2+x_3-2$. If $x_3\ge x_1+x_2$, give $101$, $011$, $001$, $000$ the probabilities $x_1$, $x_2$, $x_3-x_1-x_2$, $1-x_3$, and similarly if $x_1$ or $x_2$ is the large one. In these cases one $\varpi_r$ vanishes, each of the other three is some $x_j$ or $1-x_j$, one for each $j$, and the two sums are equal. In the remaining case give $110$, $101$, $011$, $000$ the probabilities
+\[
+\tfrac{x_1+x_2-x_3}2,\quad\tfrac{x_1+x_3-x_2}2,\quad\tfrac{x_2+x_3-x_1}2,\quad1-\tfrac{x_1+x_2+x_3}2 .
+\]
+These are $\varpi_1,\dots,\varpi_4$, and $x_1=\varpi_1+\varpi_2$, $x_2=\varpi_1+\varpi_3$, $1-x_3=\varpi_1+\varpi_4$, so the claim is Lemma~\ref{lem:four}.
+
+The third step combines the two. Since $s_j$ is one with probability $x_j$, and by~\eqref{eq:eight} and~\eqref{eq:variational},
+\begin{multline*}
+\sum_{j=1}^3\bigl[\Upsilon(Q_j)+\mathsf h(x_j)\bigr]=\mathbb E\sum_{j=1}^3v(Q_j\mathcal R^{s_j})\\
+\ge\sum_{r=1}^4\mathbb E\,v\bigl(G_r\mathcal R^{[r=c(s)]}\bigr)\ge\sum_{r=1}^4\bigl[\Upsilon(G_r)+\mathsf h(\varpi_r)\bigr].
+\end{multline*}
+The comparison of the terms $\mathsf h$ gives~\eqref{eq:many}.
+\end{proof}
+
+In the example above the violation is about $3\cdot4^{-V}$, well inside the bound $2^{-V}$. We do not know whether the order $d^{-V}$ is attained by isometries.
+
+\FloatBarrier
+\section{The Page curve of a noisy random state}\label{sec:page}
+
+\phantomsection\label{nt:Phi}Now let $W_i$ be the dilation of a channel $\Phi_i$, with output $B_i$ and environment $F_i$, and let $B_A$ be the outputs of a set $A$ of sites. \phantomsection\label{nt:hg}Put $h_i=S(\Phi_i(1/d))$ and $g_i=S(\sigma_{F_i})$, the entropy of the Choi state of $\Phi_i$, and $h_A=\sum_{i\in A}h_i$, $g_A=\sum_{i\in A}g_i$. The difference $h_i-g_i$ is the coherent information of $\Phi_i$ for the maximally mixed input~\cite{Llo97,Dev05}. Here $X_i$ is $B_i$ for $i\in A$ and empty otherwise, so Theorem~\ref{thm:entropy} reads
+\begin{equation}\label{eq:noisy}
+S(B_A)=\min\big(h_A,\ |A^c|\ln d+g_A\big)+O\big(\sqrt{V\ln V}\big),
+\end{equation}
+where $A^c$ is the set of the other sites. With global noise it is $(1-t)h_A$ plus $t$ times this minimum.
+
+\subsection{Two branches}
+The first candidate is what one gets by adding the entropies of the collected sites as if they were independent. The second counts the sites that were not collected, each at its full size $\ln d$, and adds the entropy of the radiation taken together with its partners. This has the form of the island formula~\cite{AEMM19,AMMZ20}: $\min\{S_{\rm rad},\ \text{area}+S_{{\rm rad}\,\cup\,{\rm island}}\}$, with $|A^c|\ln d$ in the place of the area of the remaining black hole. The comparison is one of form only; no geometry enters here.
+
+\subsection{The Page point}
+\phantomsection\label{nt:sa}For equal channels and a fraction $a=|A|/V$ the entropy per site tends to
+\[
+s(a)=\min\big(a\,h,\ (1-a)\ln d+a\,g\big).
+\]
+If $h>g$ the two sums cross at
+\[
+a_*=\frac{\ln d}{\ln d+h-g},
+\]
+and the curve has a corner there, which we call the Page point. After it the slope is $g-\ln d$, so $a_*$ is the maximum if $g<\ln d$. This is automatic when the output has at most $d$ levels, since then $g<h\le\ln d$. If $h\le g$ the curve is $a\,h$ and never falls: the radiation looks thermal to the very end. Without noise $h=\ln d$, $g=0$ and $a_*=1/2$. Noise delays the Page point, and when the coherent information is gone the Page point is gone with it. Figure~\ref{fig:curves} shows these curves for depolarised qubits, Figure~\ref{fig:channel} the two numbers $h$ and $g$ of that channel, and Figure~\ref{fig:information} what the same rule gives for the mutual information of regions.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/curves.pdf}
+\caption{The limit of the entropy per site for depolarised qubits. From $p=0.1893$ on the curve does not turn.}\label{fig:curves}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/channel.pdf}
+\caption{The entropy of the output and of the environment of the qubit depolarising channel. They cross at $p=0.1893$.}\label{fig:channel}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/information.pdf}
+\caption{Depolarised qubits, limits per site. The mutual information of two regions of a third of the sites each, and minus the tripartite information of three regions of a quarter each. Monogamy of mutual information says that the second is not negative.}\label{fig:information}
+\end{figure}
+
+\subsection{Examples}
+\phantomsection\label{nt:Hb}With $H(p)=-p\ln p-(1-p)\ln(1-p)$:
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}llll@{}}
+\toprule
+channel & $h$ & $g$ & turns if\\
+\midrule
+depolarising, qubit & $\ln2$ & $H(p)+p\ln3$ & $p<0.1893$\\
+dephasing, qubit & $\ln2$ & $H(p)$ & $p\ne1/2$\\
+amplitude damping & $H\big(\frac{1+\gamma}2\big)$ & $H\big(\frac\gamma2\big)$ & $\gamma<1/2$\\
+erasure & $H(p)+(1-p)\ln d$ & $H(p)+p\ln d$ & $p<\frac12$, $H(p)<(1-p)\ln d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last line $d$ is the number of levels of a site. Here depolarising noise applies each of the three Pauli errors with probability $p/3$. The number $0.1893$ is where the hashing bound for this channel vanishes~\cite{BDSW96}. The channel may still have positive capacity for slightly larger $p$; the curve sees only the maximally mixed input. Erasure has $d+1$ output levels. It has a Page point for every $p<1/2$, but for qubits the curve falls after it only for $p<0.2271$. For larger $p$ it keeps rising, more slowly, because which systems were erased is itself entropy. Figures~\ref{fig:points}, \ref{fig:point} and~\ref{fig:qudits} show where the Page point lies for these channels, at both orders and for larger sites. Figure~\ref{fig:mixed} treats a state in which only part of the qubits are noisy, and Figure~\ref{fig:global_noise} adds global noise.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/points.pdf}
+\caption{The Page point $a_*$, where the two sums cross, for dephasing, amplitude damping and qubit erasure.}\label{fig:points}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/point.pdf}
+\caption{The Page point for depolarised qubits, for the von Neumann entropy and for the entropy of order two.}\label{fig:point}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\linewidth]{fig/qudits.pdf}
+\caption{The Page point for depolarised sites with $d$ levels.}\label{fig:qudits}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/mixed.pdf}
+\caption{A fraction $f$ of the qubits is depolarised with $p=0.3$, the others are clean, and the noisy ones are collected first. The curve turns only after enough clean qubits.}\label{fig:mixed}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/global_noise.pdf}
+\caption{Depolarised qubits with $p=0.05$ and global noise of strength $1-t$ in addition.}\label{fig:global_noise}
+\end{figure}
+
+\subsection{A window in which only the purity turns}
+By Theorem~\ref{thm:purity} the average purity of the outputs is exactly
+\[
+\E\,\Tr\rho_{B_A}^2=\Big(1-\frac{t^2}{D+1}\Big)\alpha_A+\frac{t^2D}{D+1}\,d^{-|A^c|}\chi_A ,
+\]
+where $\alpha_A$ and $\chi_A$ are the products over $A$ of the purities of the outputs and of the environments. So the entropy of order two follows the same rule as~\eqref{eq:noisy} with the entropies of order two $h_2$, $g_2$ in place of $h$, $g$. For depolarised qubits $h_2=\ln2$ and $g_2=-\ln\big((1-p)^2+p^2/3\big)$, so this curve turns for $p<(3-\sqrt3)/4=0.3170$. Between $0.1893$ and $0.3170$ the purity of the radiation shows a Page curve and its von Neumann entropy does not (Figures~\ref{fig:coherent}--\ref{fig:phase}). An experiment that measures purities and finds a turnover has therefore not shown that quantum information comes out.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/coherent.pdf}
+\caption{The difference of the two entropies of the depolarising channel, of order one and of order two. In the shaded window only the second is positive.}\label{fig:coherent}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.9\linewidth]{fig/window.pdf}
+\caption{The limit curves at $p=0.25$, inside the window. Left: von Neumann entropy. Right: entropy of order two, which turns.}\label{fig:window}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.66\linewidth]{fig/phase.pdf}
+\caption{Which of the two sums is smaller, for depolarised qubits. Below a line the radiation looks thermal for that entropy.}\label{fig:phase}
+\end{figure}
+
+\subsection{Finite sizes}
+Figures~\ref{fig:weak}--\ref{fig:sizes} compare single random states of up to ten qubits with the limit. The corners are rounded, as for Page's curve, and the rounding is stronger here because of the term of order $\sqrt V$. The formula of Theorem~\ref{thm:purity} holds at every size, and Figure~\ref{fig:purity} shows how it approaches the limit.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/weak.pdf}
+\caption{Ten qubits, depolarising rate $0.05$: one random state (points) and the limits (dashed).}\label{fig:weak}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/strong.pdf}
+\caption{The same at rate $0.25$, inside the window.}\label{fig:strong}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/damped.pdf}
+\caption{Ten qubits with amplitude damping $0.2$.}\label{fig:damped}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/sizes.pdf}
+\caption{Depolarising rate $0.05$ at increasing sizes.}\label{fig:sizes}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/purity.pdf}
+\caption{The entropy of order two from the exact average purity, rate $0.1$.}\label{fig:purity}
+\end{figure}
+
+\FloatBarrier
+\section{States with a fixed energy or particle number}\label{sec:energy}
+
+So far $\psi$ is uniform on the whole space. A black hole has a given energy, and an experiment may conserve a particle number. The same proof covers both. \phantomsection\label{nt:Sub}Let $\mathcal K$ be a subspace of $(\mathbb C^d)^{\otimes V}$, of dimension $D_{\mathcal K}$ with projector $\Pi_{\mathcal K}$, let $\tau_1,\dots,\tau_V$ be states of the sites, and let $\Gamma\ge1$ satisfy
+\begin{equation}\label{eq:dom}
+\frac{\Pi_{\mathcal K}}{D_{\mathcal K}}\le\Gamma\,\tau_1\otimes\dots\otimes\tau_V .
+\end{equation}
+\phantomsection\label{nt:mutau}Put $\omega_i=W_i\tau_iW_i^\dagger$, let $a_\tau(X)=\sum_iS(\omega_{X_i})$, and let $\mu_\tau(X)=\min(a_\tau(X),a_\tau(Y))$.
+
+\begin{thm}[constrained states]\label{thm:energy}
+Fix $d$, $k$, $m$. There is a constant $C$ such that the following holds for all large $V$. Suppose~\eqref{eq:dom} and $D_{\mathcal K}\ge V^3$, and let $\psi$ be uniform on the unit sphere of $\mathcal K$. Then with probability at least $1-C/V$, all $X\subset\mathcal L$ satisfy
+\[
+\big|S(X)-\mu_\tau(X)\big|\le C\sqrt{V\ln(\Gamma V)}\,\ln\Big(e+\frac{V}{\ln(\Gamma V)}\Big) .
+\]
+\end{thm}
+\begin{proof}
+If $\ln\Gamma>V/2$ there is nothing to prove, so let $\ln\Gamma\le V/2$.
+
+\emph{The local states.} Let $\varsigma=\Pi_{\mathcal K}/D_{\mathcal K}$ and let $\varsigma_i$ be its reduced state on site $i$. From $\E(\psi\psi^\dagger)^{\otimes2}=(\Pi_{\mathcal K}\otimes\Pi_{\mathcal K})(1+\F)/(D_{\mathcal K}(D_{\mathcal K}+1))$ we get $\E\|\psi_i-\varsigma_i\|_2^2\le d/D_{\mathcal K}$: the average of $\Tr\psi_i^2$ is $D_{\mathcal K}/(D_{\mathcal K}+1)$ times the sum of $\Tr\varsigma_i^2$ and of the purity of the reduced state of $\varsigma$ on the other sites, and the latter is at most $d/D_{\mathcal K}$ because $\varsigma\le1/D_{\mathcal K}$. Concentration on the sphere then gives $\|\psi_i-\varsigma_i\|_1\le(d+1)/V$ for all $i$, except with probability $V\exp(-cV)$. So $\varsigma_i$ is what one site sees. It is close to $\tau_i$ on average: by~\eqref{eq:dom},
+\[
+\sum_iS(\varsigma_i\|\tau_i)\le S(\varsigma\,\|\,\tau_1\otimes\dots\otimes\tau_V)\le\ln\Gamma ,
+\]
+where $S(\cdot\|\cdot)$ is the relative entropy. By Pinsker's inequality the numbers $T_i=\frac12\|\varsigma_i-\tau_i\|_1$ then satisfy $\sum_iT_i\le\sqrt{V\ln\Gamma/2}$.
+
+\emph{Upper bound.} We have $S(X)\le\sum_iS(\Psi_{X_i})$. By the continuity of entropy~\cite{Aud07}, replacing $\psi_i$ by $\varsigma_i$ costs $O(\ln V)$ in total. Replacing $\varsigma_i$ by $\tau_i$ costs at most $\sum_i\big(T_i\ln N+H(\min(T_i,\tfrac12))\big)$, where $H$ is the binary entropy. The summand is concave in $T_i$, so the sum is at most $V$ times its value at the mean of the $T_i$. That mean is at most $\sqrt{\ln(\Gamma V)/(2V)}$, so the sum is $O(\sqrt{V\ln(\Gamma V)}\,\ln(e+V/\ln(\Gamma V)))$. The same holds for $Y$, and $S(X)=S(Y)$.
+
+\emph{Lower bound.} Take the projectors of Lemma~\ref{lem:typical} for $\omega=\bigotimes_i\omega_{X_i}$ and $\omega'=\bigotimes_i\omega_{Y_i}$, with $\delta=2N\sqrt{\ln(\Gamma V)/V}$. Its condition $\delta\le N^2$ holds for large $V$, since $\ln\Gamma\le V/2$ there and $N\ge2$. By~\eqref{eq:dom} the average of $\Psi\Psi^\dagger$ is at most $\Gamma\bigotimes_i\omega_i$, so
+\[
+\E(1-p)\le\Gamma\big(\Tr\omega(1-P)+\Tr\omega'(1-Q)\big)\le\frac{2}{\Gamma V^2}.
+\]
+In Lemma~\ref{lem:second}, with $\Pi$ replaced by $W\Pi_{\mathcal K}W^\dagger$ and $D$ by $D_{\mathcal K}$, we have $\Tr_YM\le\Gamma D_{\mathcal K}\,P\,\omega P$. Therefore $\E Z\le\Gamma^2e^{\delta V}\big(e^{-a_\tau(X)}+e^{-a_\tau(Y)}\big)$. The rest is as before and gives $\E S(X)\ge\mu_\tau(X)-\delta V-2\ln\Gamma-C$. By L\'evy's lemma $S(X)\ge\E S(X)-\sqrt{V\ln V}$ for all $X$ at once, except with probability $\exp(-cV^2)$, since $D_{\mathcal K}\ge V^3$.
+\end{proof}
+
+\subsection{Examples}
+\phantomsection\label{nt:q}\emph{Particle number.} Take qubits and let $\mathcal K$ be spanned by the strings with exactly $n$ ones, $4\le n\le V-4$. With $\tau_i=\operatorname{diag}(1-n/V,n/V)$ the two sides of~\eqref{eq:dom} are proportional on $\mathcal K$, and $1/\Gamma$ is the probability that a binomial variable with $V$ trials takes its mean value $n$. That is its most likely value, so $\Gamma\le V+1$. The error is $O(\sqrt V\ln^{3/2}V)$.
+
+\phantomsection\label{nt:H}\emph{Energy.} Let $\mathsf H=\sum_i\mathsf H_i$ be a sum of one site terms with $\|\mathsf H_i\|\le1$, let $\tau_i=e^{-\theta\mathsf H_i}/\Tr e^{-\theta\mathsf H_i}$, let $E_0=\Tr\mathsf H\tau$ with $\tau=\bigotimes_i\tau_i$, and let $\mathcal K$ be spanned by the eigenvectors of $\mathsf H$ with energy within $\Delta$ of $E_0$. If $\pi_\Delta=\Tr\,\Pi_{\mathcal K}\tau$ is the weight of this window, then~\eqref{eq:dom} holds with $\Gamma=e^{2|\theta|\Delta}/\pi_\Delta$, because $\tau$ commutes with $\Pi_{\mathcal K}$ and its eigenvalues on $\mathcal K$ are within a factor $e^{|\theta|\Delta}$ of $e^{-S(\tau)}$. The same fact gives $D_{\mathcal K}\ge\pi_\Delta e^{S(\tau)-|\theta|\Delta}$, which is exponentially large when $S(\tau)$ is of order $V$. For $\Delta=2\sqrt V$, Chebyshev's inequality gives $\pi_\Delta\ge3/4$, so the error is $O(V^{3/4}\ln V)$. If a window with $\Delta=O(\ln V)$ still has weight $\pi_\Delta$ at least a fixed negative power of $V$, as a local limit theorem gives for equal sites and a window wider than the spacing of the levels, the error is $O(\sqrt V\ln^{3/2}V)$.
+
+\subsection{The Page curve at a temperature}
+Let $W_i$ again be the dilation of a channel $\Phi_i$, and \phantomsection\label{nt:u}put $u_i=S(\tau_i)$, $h_i=S(\Phi_i(\tau_i))$ and $g_i$ for the entropy of the environment with input $\tau_i$. If $\ln\Gamma=o(V)$, the error in Theorem~\ref{thm:energy} is $o(V)$, so
+\begin{equation}\label{eq:thermal}
+S(B_A)=\min\Big(\sum_{i\in A}h_i,\ \sum_{i\notin A}u_i+\sum_{i\in A}g_i\Big)+o(V).
+\end{equation}
+The area term of the island formula is now the thermal entropy of what has not been collected. For equal sites the two sums cross before the end if and only if $h>g$, the coherent information of the channel at the thermal state, and the crossing is at $a_*=u/(u+h-g)$. The curve falls after the crossing if also $g<u$. Figure~\ref{fig:charge} shows small systems at fixed particle number. Without noise this is the known Page curve $\min(a,1-a)\,Vu$ of random states at fixed energy~\cite{NWFS18,MS19}.
+
+A state of a site and its purification is again a state of three parties when there are two pieces. So Corollary~\ref{cor:glue} applies with the purification of $\tau_i$ in the role of $R_i$, and the limit is again a minimal cut: for two pieces per site the holographic inequalities hold at every energy, up to $o(V)$.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/charge.pdf}
+\caption{Ten qubits with exactly $n$ ones, depolarising rate $0.05$: one random state (points) and the two sum formula with $\tau_i=\operatorname{diag}(1-n/10,n/10)$ (dashed). At this size the corners are still rounded by more than a bit. The example above assumes $4\le n\le V-4$; $n=1$ and $3$ lie outside that range and are shown for comparison.}\label{fig:charge}
+\end{figure}
+
+\FloatBarrier
+\section{Measuring it}\label{sec:exp}
+
+The curve of order two can be measured on a quantum processor by randomised measurements of subsystem purities~\cite{Brydges19,HKP20}. Prepare a random state of $V$ qubits by a deep circuit, wait or apply a known noise, and measure the purity of $v$ qubits. If the noise acts after the preparation and is the same on every qubit, the prediction has no fitted parameter beyond the noise itself:
+\[
+\E\,\Tr\rho_v^2=\Big(1-\frac{t^2}{2^V+1}\Big)\alpha^v+\frac{t^2\,2^V}{2^V+1}\,2^{-(V-v)}\chi^v .
+\]
+Noise during the circuit is not covered by this formula. Figure~\ref{fig:purity_check} checks it on small systems, Figure~\ref{fig:circuits} shows that a circuit on a ring reaches it at a depth near the number of qubits, and Figure~\ref{fig:measure} that few random states are needed, because the purity of one state is close to the average.
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/purity_check.pdf}
+\caption{Depolarised states of eight qubits. Points: $-\log_2$ of the average purity of $20$ random states. Lines: the formula.}\label{fig:purity_check}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/circuits.pdf}
+\caption{Brickwork circuits of random two qubit gates on a ring of eight qubits, followed by depolarising noise $0.05$, averages over $30$ circuits.}\label{fig:circuits}
+\end{figure}
+
+\begin{figure}[htb]\centering
+\includegraphics[width=0.62\linewidth]{fig/measure.pdf}
+\caption{The spread between random states of the purity of a region, relative to its mean and in bits, for eight qubits.}\label{fig:measure}
+\end{figure}
+
+\FloatBarrier
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item The next term at the turning point. When $a(X)$ and $b(X)$ are within $\sqrt V$ of each other and the eigenvalues of the local states are not all equal, we expect $S(X)$ to lie below $\mu(X)$ by a multiple of $\sqrt V$. The proof cuts the eigenvalues at one threshold, which loses $\sqrt{V\ln V}$ and says nothing about their distribution inside the window. What is the exact term?
+\item A proof by hand for six levels. Theorem~\ref{thm:levels} is proved for $d\le6$ by cutting the bounds of Lemma~\ref{lem:qubit} into cells and checking coefficients. The bounds mix squares of eigenvalues with their integer parts, and we know of no identity that handles all cells at once. Is there a one line argument, perhaps through an operator inequality for $J$?
+\item The largest value from seven levels on. Is $\max d\,\alpha\chi$ over all isometries attained by the one of Section~\ref{sec:two} that splits the levels in half? A gradient search over isometries found nothing larger for $d=7,\dots,14$. For $d=7$ and $8$ a numerical maximisation of the two block bounds over the eigenvalues also ends at this value.
+\item Higher orders. For which $n$ is the R\'enyi entropy of order $n$ of these states holographic? Theorem~\ref{thm:purity} rests on the two permutations of two copies. For $n$ copies there are $n!$, and the average moment is no longer a sum of two products.
+\item More pieces and more regions at order two. Theorem~\ref{thm:three} covers three disjoint groups and at most three pieces per site. With four pieces per site one site alone no longer decides at any finite size, but by Theorem~\ref{thm:many} the violation of monogamy vanishes exponentially. With five or more groups there are further holographic inequalities. Do they also fail only by vanishing amounts? The proof of Theorem~\ref{thm:many} needs random bits whose images carry at least as much entropy as the bits themselves, and we have such a coupling for monogamy only. For the five region cyclic inequality with three pieces per site, a search over random weights of the two kinds of terms found no violation.
+\item Noise inside the circuit. The proofs use that $\psi$ is uniform and that the noise comes afterwards. If noise acts while the state is being scrambled, the state is not of the form $\Psi$. Is there still a two branch formula, and where is its threshold?
+\end{enumerate}
+
+\section*{Code and data availability}
+\begingroup\raggedright
+The programs that check the formulas and draw the figures are at \url{https://github.com/yspennstate/page-curve-of-noisy-random-states}. The Math Brain research atlas at \url{https://yspennstate.github.io/math-brain/} is a separate, public page of the research
+program, and the repository at \url{https://github.com/yspennstate/math-brain-public} describes its method.\par\endgroup
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\large Declaration of generative AI use}
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. A second agent, running Claude Sonnet 5.5 (Anthropic), found the example of a failing site given after Theorem~\ref{thm:three}, asked the question that the theorem answers and noted that its condition is necessary. An agent running Claude Sonnet 5.5 also found the four qubit site after Theorem~\ref{thm:three} whose copies violate monogamy at every size. A further agent running Claude Sonnet 5.6 (Anthropic) found and proved Theorem~\ref{thm:many}, including Lemma~\ref{lem:four}. Another agent running Claude Sonnet 5.6, in a reviewer's role, checked parts of the paper. An agent running Claude Sonnet 5.5 (Anthropic) revised the references and the funding statement. The work has not had independent peer review. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{AB20} S.~Agarwal and N.~Bao, Toy model for decoherence in the black hole information problem, \emph{Phys. Rev. D} \textbf{102} (2020), 086017.
+\bibitem{AEMM19} A.~Almheiri, N.~Engelhardt, D.~Marolf and H.~Maxfield, The entropy of bulk quantum fields and the entanglement wedge of an evaporating black hole, \emph{JHEP} \textbf{2019}, no.~12, 063.
+\bibitem{AMMZ20} A.~Almheiri, R.~Mahajan, J.~Maldacena and Y.~Zhao, The Page curve of Hawking radiation from semiclassical geometry, \emph{JHEP} \textbf{2020}, no.~3, 149.
+\bibitem{ACMP25} S.~Antonini, C.-H. Chen, H.~Maxfield and G.~Penington, An apologia for islands, 2025, \href{https://arxiv.org/abs/2506.04311}{arXiv:2506.04311}.
+\bibitem{Aud07} K.~M.~R. Audenaert, A sharp continuity estimate for the von Neumann entropy, \emph{J. Phys. A} \textbf{40} (2007), 8127--8136.
+\bibitem{BK21} N.~Bao and Y.~Kikuchi, Hayden--Preskill decoding from noisy Hawking radiation, \emph{JHEP} \textbf{2021}, no.~2, 017.
+\bibitem{BNOSSW15} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully and M.~Walter, The holographic entropy cone, \emph{JHEP} \textbf{2015}, no.~9, 130.
+\bibitem{BDSW96} C.~H. Bennett, D.~P. DiVincenzo, J.~A. Smolin and W.~K. Wootters, Mixed-state entanglement and quantum error correction, \emph{Phys. Rev. A} \textbf{54} (1996), 3824--3851.
+\bibitem{Brydges19} T.~Brydges, A.~Elben, P.~Jurcevic, B.~Vermersch, C.~Maier, B.~P. Lanyon, P.~Zoller, R.~Blatt and C.~F. Roos, Probing R\'enyi entanglement entropy via randomized measurements, \emph{Science} \textbf{364} (2019), 260--263.
+\bibitem{CLPWW24} N.~Cheng, C.~Lancien, G.~Penington, M.~Walter and F.~Witteveen, Random tensor networks with nontrivial links, \emph{Ann. Henri Poincar\'e} \textbf{25} (2024), 2107--2212, \href{https://arxiv.org/abs/2206.10482}{arXiv:2206.10482}.
+\bibitem{CS22} B.~Czech and S.~Shuai, Holographic cone of average entropies, \emph{Commun. Phys.} \textbf{5} (2022), 244.
+\bibitem{CSWZ24} B.~Czech, S.~Shuai, Y.~Wang and D.~Zhang, Holographic entropy inequalities and the topology of entanglement wedge nesting, \emph{Phys. Rev. D} \textbf{109} (2024), L101903.
+\bibitem{Dev05} I.~Devetak, The private classical capacity and quantum capacity of a quantum channel, \emph{IEEE Trans. Inform. Theory} \textbf{51} (2005), 44--55.
+\bibitem{FHC22} M.~Fadel and S.~Hern\'andez-Cuenca, Symmetrized holographic entropy cone, \emph{Phys. Rev. D} \textbf{105} (2022), 086008.
+\bibitem{GH26} G.~Grimaldi and M.~Headrick, Holographic entropy inequalities and typical states, 2026, \href{https://arxiv.org/abs/2610.33905}{arXiv:2610.33905}.
+\bibitem{HHWY08} P.~Hayden, M.~Horodecki, A.~Winter and J.~Yard, A decoupling approach to the quantum capacity, \emph{Open Syst. Inf. Dyn.} \textbf{15} (2008), 7--19.
+\bibitem{HHM13} P.~Hayden, M.~Headrick and A.~Maloney, Holographic mutual information is monogamous, \emph{Phys. Rev. D} \textbf{87} (2013), 046003.
+\bibitem{HLW06} P.~Hayden, D.~W. Leung and A.~Winter, Aspects of generic entanglement, \emph{Comm. Math. Phys.} \textbf{265} (2006), 95--117.
+\bibitem{HNQTWY16} P.~Hayden, S.~Nezami, X.-L. Qi, N.~Thomas, M.~Walter and Z.~Yang, Holographic duality from random tensor networks, \emph{JHEP} \textbf{2016}, no.~11, 009.
+\bibitem{HP07} P.~Hayden and J.~Preskill, Black holes as mirrors: quantum information in random subsystems, \emph{JHEP} \textbf{2007}, no.~9, 120.
+\bibitem{HKP20} H.-Y. Huang, R.~Kueng and J.~Preskill, Predicting many properties of a quantum system from very few measurements, \emph{Nat. Phys.} \textbf{16} (2020), 1050--1057.
+\bibitem{Led01} M.~Ledoux, \emph{The concentration of measure phenomenon}, American Mathematical Society, 2001.
+\bibitem{LMW13} N.~Linden, M.~Mosonyi and A.~Winter, The structure of R\'enyi entropic inequalities, \emph{Proc. R. Soc. A} \textbf{469} (2013), 20120737, \href{https://arxiv.org/abs/1212.0248}{arXiv:1212.0248}.
+\bibitem{Llo97} S.~Lloyd, Capacity of the noisy quantum channel, \emph{Phys. Rev. A} \textbf{55} (1997), 1613--1622.
+\bibitem{Lub78} E.~Lubkin, Entropy of an $n$-system from its correlation with a $k$-reservoir, \emph{J. Math. Phys.} \textbf{19} (1978), 1028--1031.
+\bibitem{MS19} C.~Murthy and M.~Srednicki, Structure of chaotic eigenstates and their entanglement entropy, \emph{Phys. Rev. E} \textbf{100} (2019), 022131, \href{https://arxiv.org/abs/1906.04295}{arXiv:1906.04295}.
+\bibitem{NWFS18} Y.~O.~Nakagawa, M.~Watanabe, H.~Fujita and S.~Sugiura, Universality in volume-law entanglement of scrambled pure quantum states, \emph{Nat. Commun.} \textbf{9} (2018), 1635, \href{https://arxiv.org/abs/1703.02993}{arXiv:1703.02993}.
+\bibitem{Page93} D.~N. Page, Average entropy of a subsystem, \emph{Phys. Rev. Lett.} \textbf{71} (1993), 1291--1294.
+\bibitem{Page93b} D.~N. Page, Information in black hole radiation, \emph{Phys. Rev. Lett.} \textbf{71} (1993), 3743--3746.
+\bibitem{Pen20} G.~Penington, Entanglement wedge reconstruction and the information paradox, \emph{JHEP} \textbf{2020}, no.~9, 002.
+\bibitem{RT06} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, \emph{Phys. Rev. Lett.} \textbf{96} (2006), 181602.
+\bibitem{Shm26b} Y.~Shmalo, The Page curve is a mixture of perfect tensors, 2026. \url{https://doi.org/10.5281/zenodo.25769912}, \url{https://github.com/yspennstate/page-curve-mixture-of-perfect-tensors}
+\bibitem{Shm26c} Y.~Shmalo, Which R\'enyi entropies of a random state obey the holographic inequalities?, 2026. \url{https://doi.org/10.5281/zenodo.25781714}, \url{https://github.com/yspennstate/renyi-entropies-of-random-states-holographic-inequalities}
+\bibitem{Sho02} P.~W. Shor, The quantum channel capacity and coherent information, lecture notes, MSRI Workshop on Quantum Computation, 2002.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\linespread{1.25}\selectfont \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$V$, $d$, $D$, $\psi$ & number of sites, levels of a site, total dimension, the random state & \ref{sec:setting} & \hyperref[nt:V]{p.~\pageref*{nt:V}}\\
+$W_i$, $k$, $m$, $N$, $\Psi$ & isometry of a site, number and size of pieces, the dressed state & \ref{sec:setting} & \hyperref[nt:W]{p.~\pageref*{nt:W}}\\
+$\mathcal L$, $X$, $Y$, $X_i$, $Y_i$, $S(X)$ & pieces, a set and its complement, their parts at a site, entropy & \ref{sec:setting} & \hyperref[nt:X]{p.~\pageref*{nt:X}}\\
+$\sigma_i$, $\sigma_{X_i}$ & local state and its reduced states & \ref{sec:setting} & \hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}\\
+$a(X)$, $b(X)$, $\mu(X)$ & the two sums and the smaller one & \ref{sec:setting} & \hyperref[nt:ab]{p.~\pageref*{nt:ab}}\\
+$\mathcal R$, $v$, $\Upsilon$, $\mathsf h$, $x_Q$, $\mathcal R^s$ & references, table, function and weights in the proof for four or more pieces & \ref{sec:two} & \hyperref[nt:many]{p.~\pageref*{nt:many}}\\
+$c(s)$, $\varpi_r$, $x_j$, $Q_j$ & the group fed by $s$, its probabilities, the three pairs and their weights & \ref{sec:two} & \hyperref[nt:many]{p.~\pageref*{nt:many}}\\
+$t$, $\rho$ & global noise, the noisy dressed state & \ref{sec:setting} & \hyperref[nt:t]{p.~\pageref*{nt:t}}\\
+$\Lambda(X)$ & product of the local purities & \ref{sec:setting} & \hyperref[nt:Lam]{p.~\pageref*{nt:Lam}}\\
+$W$, $\Pi$ & product isometry and the projector on its image & \ref{sec:purity} & \hyperref[nt:Pi]{p.~\pageref*{nt:Pi}}\\
+$\F$, $\F_X$ & exchange of two copies, of the factors in $X$ & \ref{sec:purity} & \hyperref[nt:F]{p.~\pageref*{nt:F}}\\
+$\omega$, $\tau$ & products of the local states on $X$ and on $Y$ & \ref{sec:purity} & \hyperref[nt:omega]{p.~\pageref*{nt:omega}}\\
+$\psi_i$ & reduced state of $\psi$ on a site & \ref{sec:proof} & \hyperref[nt:psii]{p.~\pageref*{nt:psii}}\\
+$\delta$, $P$ & width and projector of the typical eigenvalues & \ref{sec:proof} & \hyperref[nt:delta]{p.~\pageref*{nt:delta}}\\
+$Q$, $\tilde\Psi$, $p$ & second projector, projected state and its weight & \ref{sec:proof} & \hyperref[nt:p]{p.~\pageref*{nt:p}}\\
+$\eta$ & bound on the lost weight & \ref{sec:proof} & \hyperref[nt:eta]{p.~\pageref*{nt:eta}}\\
+$Z$ & purity of the projected state & \ref{sec:proof} & \hyperref[nt:Z]{p.~\pageref*{nt:Z}}\\
+$R_i$ & reference of a site & \ref{sec:graph} & \hyperref[nt:R]{p.~\pageref*{nt:R}}\\
+$B_i$, $F_i$, $x_i$, $y_i$, $\beta_i$ & two pieces of a site and the weights of its triangle & \ref{sec:graph} & \hyperref[nt:xyb]{p.~\pageref*{nt:xyb}}\\
+$O$ & purifier of the noisy state & \ref{sec:graph} & \hyperref[nt:O]{p.~\pageref*{nt:O}}\\
+$\alpha$, $\chi$ & purities of the two pieces of a site & \ref{sec:two} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\
+$J$ & state on the reference and one piece & \ref{sec:two} & \hyperref[nt:J]{p.~\pageref*{nt:J}}\\
+$D_t$ & effective dimension with global noise & \ref{sec:two} & \hyperref[nt:Dt]{p.~\pageref*{nt:Dt}}\\
+$z_{B_i}$, $z_{F_i}$, $z(X)$, $\nu_i$ & weights in the order two theorem & \ref{sec:two} & \hyperref[nt:nu]{p.~\pageref*{nt:nu}}\\
+$r$, $W$ & block size and isometry of the example & \ref{sec:two} & \hyperref[nt:ir]{p.~\pageref*{nt:ir}}\\
+$p_b$, $\ell$, $\xi$, $q(y)$ & eigenvalues of one piece, number of large ones, mass of the others, largest sum of squares & \ref{sec:two} & \hyperref[nt:pb]{p.~\pageref*{nt:pb}}\\
+$\Phi_i$, $B_A$ & channel of a site, outputs of a set of sites & \ref{sec:page} & \hyperref[nt:Phi]{p.~\pageref*{nt:Phi}}\\
+$h_i$, $g_i$, $h_A$, $g_A$ & entropy of output and of environment at maximally mixed input & \ref{sec:page} & \hyperref[nt:hg]{p.~\pageref*{nt:hg}}\\
+$a$, $s(a)$, $a_*$ & fraction collected, entropy per site, Page point & \ref{sec:page} & \hyperref[nt:sa]{p.~\pageref*{nt:sa}}\\
+$H$ & binary entropy & \ref{sec:page} & \hyperref[nt:Hb]{p.~\pageref*{nt:Hb}}\\
+$\mathcal K$, $D_{\mathcal K}$, $\Pi_{\mathcal K}$, $\tau_i$, $\Gamma$, $\varsigma$ & subspace, its dimension and projector, states of the sites, constant of the domination, uniform state on the subspace & \ref{sec:energy} & \hyperref[nt:Sub]{p.~\pageref*{nt:Sub}}\\
+$\omega_i$, $a_\tau$, $\mu_\tau$ & dressed site state, the sum and the smaller sum & \ref{sec:energy} & \hyperref[nt:mutau]{p.~\pageref*{nt:mutau}}\\
+$\mathsf H$, $\mathsf H_i$, $\theta$, $E_0$, $\Delta$, $\pi_\Delta$ & Hamiltonian, one site term, inverse temperature, mean energy, half width of the window and its weight & \ref{sec:energy} & \hyperref[nt:H]{p.~\pageref*{nt:H}}\\
+$u_i$ & thermal entropy of a site & \ref{sec:energy} & \hyperref[nt:u]{p.~\pageref*{nt:u}}\\
+$U$, $\Omega_r$, $\bar a$, $z$, $z_r$, $z_{qr}$ & pieces of the other sites, groups of pieces, mean and half difference of the two sums and its values on groups & \ref{sec:two} & \hyperref[nt:three]{p.~\pageref*{nt:three}}\\
+$w$, $\nu$, $\ell_r$, $\zeta_r$ & weights of the edges and of the perfect tensor of a site, summed weights of the two kinds of terms & \ref{sec:two} & \hyperref[nt:three]{p.~\pageref*{nt:three}}\\
+$f$, $\varphi$, $\upsilon$, $\xi_r$, $K$ & logarithm of the hyperbolic cosine, an even function in the proof, variables of integration, lower bound for the mutual information & \ref{sec:two} & \hyperref[nt:three]{p.~\pageref*{nt:three}}\\
+\end{longtable}\clearpage
+\endgroup
+\end{document}
